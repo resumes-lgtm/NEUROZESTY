@@ -1318,23 +1318,10 @@ body.gmcalm .gm-arena{filter:saturate(.85)}
           <p>Our journals, planners, courses and gear are still being designed. Join the list and we’ll write when something you care about is ready, with the occasional free printable and tip along the way. No spam, and you can leave any time.</p>
           <p class="micro">For parents, caregivers, educators and adults 18 and older. Please don’t sign up with a child’s email.</p>
         </div>
-        <form class="nl-form" id="nlform" novalidate>
-          <label class="nl-f">Your email<input type="email" id="nl-email" autocomplete="email" required placeholder="you@example.com"></label>
-          <label class="nl-f">I’m a<select id="nl-role"><option value="parent">Parent or caregiver</option><option value="educator">Teacher or school staff</option><option value="adult-student">Student, 18 or older</option><option value="organization">Organization or employer</option><option value="other">Someone else</option></select></label>
-          <fieldset class="nl-f nl-int"><legend>I’d like news about</legend>
-            <label><input type="checkbox" name="nl-int" value="tees" checked> Tees and merch</label>
-            <label><input type="checkbox" name="nl-int" value="journals-planners" checked> Journals and planners</label>
-            <label><input type="checkbox" name="nl-int" value="courses"> Courses and curriculum</label>
-            <label><input type="checkbox" name="nl-int" value="school-gear"> School gear</label>
-            <label><input type="checkbox" name="nl-int" value="parent-educator-tools"> Parent and educator tools</label>
-            <label><input type="checkbox" name="nl-int" value="career-cina"> Career readiness and CINA</label>
-            <label><input type="checkbox" name="nl-int" value="college-to-career"> College to Career</label>
-          </fieldset>
-          <input type="text" id="nl-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
-          <label class="nl-consent"><input type="checkbox" id="nl-ok"> <span>I’m 18 or older and I agree to get emails from NeuroZesty. I can unsubscribe at any time.</span></label>
-          <button class="btn" type="submit" id="nl-go">Join the list <span aria-hidden="true">→</span></button>
-          <p class="nl-msg" id="nl-msg" role="status" aria-live="polite" hidden></p>
-        </form>
+        <div class="nl-form nl-embed">
+          <iframe src="https://go.automa8it.com/widget/form/TXJnErEkFcSCLHduMcuf" title="Join The Zesty Scoop newsletter" loading="lazy" style="width:100%;height:420px;border:0;border-radius:12px" id="inline-TXJnErEkFcSCLHduMcuf" data-form-id="TXJnErEkFcSCLHduMcuf"></iframe>
+          <script src="https://go.automa8it.com/js/form_embed.js" async></script>
+        </div>
       </div>
     </div>
   </section>
@@ -2220,35 +2207,6 @@ var ZCUT={addie:"data:image/webp;base64,UklGRmQFAQBXRUJQVlA4WAoAAAAQAAAAhAEALwIA
 (function(){var a=document.getElementById('di-shirts'),b=null;
 var t=document.querySelector('#panel-shirts .pimg img');if(a&&t){var im=t.cloneNode(true);im.removeAttribute('id');im.loading='lazy';a.appendChild(im);}
 var c=document.querySelector('#panel-neuronotes .nn-cover');if(b&&c){b.appendChild(c.cloneNode(true));}})();
-</script>
-<script>
-(function(){
-  /* ===== SETUP: same two values as forum.html. Leave as is to use the email fallback. ===== */
-  var NL_URL='YOUR_SUPABASE_URL', NL_KEY='YOUR_SUPABASE_ANON_KEY';
-  var f=document.getElementById('nlform'); if(!f)return;
-  var msg=document.getElementById('nl-msg'), go=document.getElementById('nl-go');
-  function say(t,err){msg.textContent=t;msg.className='nl-msg'+(err?' err':'');msg.hidden=false;}
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var email=document.getElementById('nl-email').value.trim().toLowerCase();
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||email.length>254){say('Please enter a valid email address.',true);return;}
-    if(!document.getElementById('nl-ok').checked){say('Please check the box to confirm you are 18 or older and agree to get emails.',true);return;}
-    if(document.getElementById('nl-hp').value){return;}
-    var role=document.getElementById('nl-role').value;
-    var ints=[].map.call(f.querySelectorAll('input[name=nl-int]:checked'),function(i){return i.value;});
-    if(NL_URL.indexOf('YOUR_')===0){
-      var body='Please add me to The Zesty Scoop newsletter.\n\nEmail: '+email+'\nI am a: '+role+'\nInterested in: '+(ints.join(', ')||'everything');
-      window.open('https://mail.google.com/mail/?view=cm&fs=1&to=hello%40theorbitsuite.com&su='+encodeURIComponent('Join The Zesty Scoop')+'&body='+encodeURIComponent(body),'_blank','noopener');
-      say('Your email app is opening with your request filled in. Press send and you’re on the list.');
-      return;
-    }
-    go.disabled=true;
-    fetch(NL_URL+'/rest/v1/newsletter_subscribers?on_conflict=email',{method:'POST',headers:{'apikey':NL_KEY,'Authorization':'Bearer '+NL_KEY,'Content-Type':'application/json','Prefer':'return=minimal,resolution=ignore-duplicates'},body:JSON.stringify({email:email,role:role,interests:ints,source:location.hash||'home',consent:true})})
-    .then(function(r){ if(r.ok||r.status===409){say('You’re on the list. Thank you! We’ll write when something you care about is ready.');f.reset();}else{say('Something went wrong. Please try again, or write to hello@theorbitsuite.com.',true);} })
-    .catch(function(){say('We couldn’t reach the sign-up service. Please try again, or write to hello@theorbitsuite.com.',true);})
-    .then(function(){go.disabled=false;});
-  });
-})();
 </script>
 <script>
 (function(){
