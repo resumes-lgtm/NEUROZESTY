@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroZesty CareMatch™ | Find ABA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Find ABA: one short form, matched to ABA providers, one referral message per provider. Same palette as the NeuroZesty homepage. */
+:root{--paper:#fff;--panel:#F6F8FD;--ink:#1B2F6B;--body:#3F4A6B;--muted:#5E6786;--orange:#F58426;--orange-ink:#B4560A;--pink:#E8458B;--pink-ink:#B0245F;--aqua:#1CB2BF;--aqua-ink:#0E7C86;--gold:#FFC21A;--tint-orange:#FFF1E3;--tint-pink:#FDEAF2;--tint-aqua:#E3F5F7;--tint-gold:#FFF6D9;--line:#E1E6F2;--font-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--font-body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--body);font-family:var(--font-body);font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:var(--font-display);color:var(--ink);line-height:1.12;margin:0;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}
+a{color:var(--aqua-ink)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--aqua-ink);outline-offset:2px;border-radius:8px}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{border-bottom:1px solid var(--line);background:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav .word{font-family:var(--font-display);font-weight:800;font-size:21px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.nav .word b{color:var(--orange)}
+.nav a.back{font-size:15px;font-weight:500;color:var(--muted);text-decoration:none}
+.nav a.back:hover{color:var(--ink)}
+.hero{padding:40px 0 26px;background:radial-gradient(ellipse at 95% 0,var(--tint-pink) 0,transparent 40%),radial-gradient(ellipse at 0 100%,var(--tint-aqua) 0,transparent 38%)}
+.eyebrow{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--pink-ink)}
+.hero h1{font-size:clamp(34px,6vw,52px);font-weight:800;margin:12px 0 14px}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero .lede{font-size:19px;max-width:32em}
+.promises{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.promises div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:14.5px;line-height:1.4}
+.promises b{display:block;color:var(--ink);font-size:15px}
+@media(max-width:640px){.promises{grid-template-columns:1fr}}
+</style>
+<header class="top"><div class="wrap nav">
+  <a class="word" href="index.html">Neuro<b>Zesty</b></a>
+  <a class="back" href="index.html">&larr; Back to parent tools</a>
+</div></header>
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">Care Maze™ · Parent tools</div>
+  <h1>NeuroZesty CareMatch™: one application, <em>fewer</em> phone calls.</h1>
+  <p class="lede">Calling provider after provider and repeating everything is exhausting. Answer a few questions, see who fits, and send one clear message to the ones you pick.</p>
+  <div class="promises">
+    <div><b>Nothing is sent yet</b>You see matches first. You choose who gets your request.</div>
+    <div><b>Only what's needed</b>No last name, no diagnosis report, no birth date.</div>
+    <div><b>You stay in charge</b>Providers answer you directly. We don't sell your information.</div>
+  </div>
+</div></section>
+
+<style>
+main{padding:26px 0 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 18px 44px rgba(27,47,107,.08);margin-bottom:22px}
+.card h2{font-size:26px;margin-bottom:6px}
+.card .sub{color:var(--muted);font-size:15.5px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+label.lbl,legend{font-weight:700;color:var(--ink);font-size:15.5px;padding:0}
+.hint{font-size:13.5px;color:var(--muted);font-weight:400}
+input[type=text],input[type=email],input[type=tel],select,textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid #C9D1E6;border-radius:12px;padding:12px 14px;width:100%}
+textarea{min-height:90px;resize:vertical}
+fieldset{border:0;margin:0;padding:0}
+.checks{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.chk{display:flex;align-items:center;gap:9px;border:1.5px solid #C9D1E6;border-radius:999px;padding:9px 16px;cursor:pointer;font-size:15.5px;background:#fff}
+.chk:has(input:checked){background:var(--tint-aqua);border-color:var(--aqua-ink);color:var(--ink);font-weight:700}
+.chk input{accent-color:var(--aqua-ink);width:18px;height:18px;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:16px;padding:14px 26px;border-radius:999px;border:1.5px solid transparent;background:var(--orange);color:var(--ink);cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:#fff;border-color:var(--line)}
+.btn.ghost:hover{background:var(--panel)}
+.btn.navy{background:var(--ink);color:#fff}
+.btn.sm{padding:9px 16px;font-size:14.5px}
+.err{color:#A3162F;font-weight:700;font-size:14.5px;margin-top:10px}
+[hidden]{display:none!important}
+</style>
+<main><div class="wrap">
+
+<form id="intake" class="card" novalidate>
+  <h2>About your child and what you need</h2>
+  <p class="sub">About 2 minutes. Skip anything you're not sure about.</p>
+  <div class="grid">
+    <fieldset class="field full" style="background:var(--tint-gold);border-radius:18px;padding:16px 18px">
+      <legend style="padding:0 6px">Step 1 · Your coverage</legend>
+      <p class="hint" style="margin-bottom:10px">We check this first, so you don't spend time applying to providers that can't take your plan. Please don't type member ID numbers here.</p>
+      <div class="grid">
+        <div class="field"><label class="lbl" for="ins">How will you pay for ABA?</label>
+          <select id="ins" required><option value="">Choose…</option><option value="medicaid">Florida Medicaid (or a Medicaid plan)</option><option value="healthykids">Florida Healthy Kids</option><option value="private">Private or employer insurance</option><option value="tricare">TRICARE</option><option value="none">No coverage / paying myself</option><option value="unsure">Not sure yet</option></select></div>
+        <div class="field" id="carrierWrap" hidden><label class="lbl" for="carrier">Insurance company or plan name <span class="hint">(e.g. Aetna, Cigna, Sunshine Health)</span></label><input type="text" id="carrier" autocomplete="off"></div>
+        <div class="field full"><label class="chk" style="border-radius:14px"><input type="checkbox" id="hasSecondary"> I also have secondary coverage</label></div>
+        <div class="field full" id="secondaryWrap" hidden><label class="lbl" for="secondary">Secondary insurance or plan name</label><input type="text" id="secondary" autocomplete="off"></div>
+        <div class="field full"><label class="chk" style="border-radius:14px"><input type="checkbox" id="saveWallet"> Remember my coverage on this device (my Insurance Wallet)</label>
+          <span class="hint">Saved only in this browser. Carrier and plan type only, never ID numbers.</span></div>
+        <div class="field full" id="walletBanner" hidden><div class="notice" style="margin:0">Using the coverage saved on this device. <button id="walletClear" type="button" class="btn ghost sm" style="margin-left:6px">Clear it</button></div></div>
+      </div>
+    </fieldset>
+    <div class="field"><label class="lbl" for="childName">Child's first name or nickname <span class="hint">(optional)</span></label><input type="text" id="childName" autocomplete="off"></div>
+    <div class="field"><label class="lbl" for="age">Child's age</label>
+      <select id="age" required><option value="">Choose…</option><option>Under 2</option><option>2–3</option><option>4–5</option><option>6–8</option><option>9–12</option><option>13–17</option><option>18+</option></select></div>
+    <div class="field"><label class="lbl" for="city">Where do you live?</label>
+      <select id="city" required><option value="">Choose…</option><option>Lakeland</option><option>Winter Haven</option><option>Haines City</option><option>Davenport</option><option>Poinciana</option><option>Lake Wales</option><option>Auburndale</option><option>Bartow</option><option>Other Polk County</option><option>Outside Polk County</option></select></div>
+    <div class="field full"><label class="lbl" for="dx">Where are you with a diagnosis?</label>
+      <select id="dx" required><option value="">Choose…</option><option value="yes">My child has a formal diagnosis</option><option value="waiting">We're waiting on an evaluation</option><option value="not-yet">Not yet, we're just starting to look</option></select>
+      <span class="hint">Most plans want a diagnosis and a doctor's referral before ABA starts. Providers can tell you exactly what yours needs.</span></div>
+    <fieldset class="field full"><legend>Where would ABA work best?</legend>
+      <div class="checks">
+        <label class="chk"><input type="checkbox" name="setting" value="home"> At home</label>
+        <label class="chk"><input type="checkbox" name="setting" value="center"> At a center or clinic</label>
+        <label class="chk"><input type="checkbox" name="setting" value="school"> At school or daycare</label>
+      </div></fieldset>
+    <fieldset class="field full"><legend>When are you free?</legend>
+      <div class="checks">
+        <label class="chk"><input type="checkbox" name="avail" value="School-day hours"> School-day hours</label>
+        <label class="chk"><input type="checkbox" name="avail" value="After school"> After school</label>
+        <label class="chk"><input type="checkbox" name="avail" value="Weekends"> Weekends</label>
+      </div></fieldset>
+    <div class="field"><label class="lbl" for="urgency">How soon do you need services?</label>
+      <select id="urgency"><option value="">Choose…</option><option>As soon as possible</option><option>Within a few months</option><option>Just exploring</option></select></div>
+    <div class="field"><label class="lbl" for="prior">Has your child had ABA before?</label>
+      <select id="prior"><option value="">Choose…</option><option value="no">No, this is our first time</option><option value="switch">Yes, and we're looking for a new provider</option><option value="add">Yes, and we want to compare options</option></select></div>
+    <div class="field full" id="reasonWrap" hidden><label class="lbl" for="reason">What would you want to be different this time? <span class="hint">(optional)</span></label><input type="text" id="reason" autocomplete="off" placeholder="Example: shorter waitlist, more parent communication"></div>
+    <fieldset class="field full"><legend>Anything that would help a provider be a good fit? <span class="hint">(optional)</span></legend>
+      <div class="checks">
+        <label class="chk"><input type="checkbox" name="need" value="limited or no speech"> Limited or no speech</label>
+        <label class="chk"><input type="checkbox" name="need" value="sensory sensitivities"> Sensory sensitivities</label>
+        <label class="chk"><input type="checkbox" name="need" value="Spanish-speaking staff"> Spanish-speaking staff</label>
+        <label class="chk"><input type="checkbox" name="need" value="parent-involved sessions"> Parent-involved sessions</label>
+        <label class="chk"><input type="checkbox" name="need" value="a consent-based, child-led approach that respects my child's autonomy"> Child-led, respects autonomy</label>
+      </div></fieldset>
+    <div class="field full"><label class="lbl" for="notes">Anything else providers should know? <span class="hint">(optional, keep it brief)</span></label><textarea id="notes" placeholder="Example: we need Spanish-speaking staff, or we're on a waitlist elsewhere."></textarea></div>
+  </div>
+  <div id="e1" class="err" role="alert" hidden></div>
+  <div style="margin-top:20px"><button class="btn" type="submit">Show my matches</button></div>
+</form>
+
+<section id="results" hidden>
+  <div class="card">
+    <h2 id="resHead">Providers that may fit</h2>
+    <p class="sub" id="resSub"></p>
+    <div id="list"></div>
+  </div>
+
+  <form id="send" class="card" novalidate>
+    <h2 id="sendHead">Send your request</h2>
+    <p class="sub" id="sendSub">We'll send your answers above to the providers you checked, and nobody else.</p>
+    <div class="grid">
+      <div class="field"><label class="lbl" for="pName">Your name</label><input type="text" id="pName" autocomplete="name" required></div>
+      <div class="field"><label class="lbl" for="pEmail">Your email</label><input type="email" id="pEmail" autocomplete="email" required></div>
+      <div class="field"><label class="lbl" for="pPhone">Your phone <span class="hint">(optional)</span></label><input type="tel" id="pPhone" autocomplete="tel"></div>
+      <div class="field"><label class="lbl" for="pPref">Best way to reach you</label><select id="pPref"><option>Email</option><option>Phone call</option><option>Text message</option></select></div>
+    </div>
+    <div id="consentWrap" style="margin-top:18px;display:grid;gap:10px">
+      <label class="chk" style="border-radius:16px;align-items:flex-start"><input type="checkbox" id="c1" style="margin-top:3px"> <span>I give NeuroZesty permission to share the information I entered with the providers I checked, so they can contact me about services.</span></label>
+      <label class="chk" style="border-radius:16px;align-items:flex-start"><input type="checkbox" id="c2" style="margin-top:3px"> <span>I understand this is a matching tool, not medical advice or a diagnosis, and that NeuroZesty does not guarantee openings or coverage.</span></label>
+    </div>
+    <div id="e2" class="err" role="alert" hidden></div>
+    <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" type="submit" id="sendBtn">Send to checked providers</button>
+      <button class="btn ghost" type="button" id="editBtn">Change my answers</button>
+    </div>
+    <div id="done" hidden></div>
+  </form>
+</section>
+
+<style>
+.prov{border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-top:14px;background:#fff}
+.prov.top{border-color:var(--aqua);background:linear-gradient(0deg,#fff,var(--tint-aqua) 400%)}
+.prov-h{display:flex;gap:12px;align-items:flex-start}
+.prov-h input{width:22px;height:22px;margin-top:4px;accent-color:var(--aqua-ink);flex:none}
+.prov h3{font-size:20px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tag{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--tint-gold);color:#7A5A00}
+.tag.good{background:var(--tint-aqua);color:var(--aqua-ink)}
+.tag.warn{background:var(--tint-pink);color:var(--pink-ink)}
+.prov p.meta{font-size:15px}
+.prov .why{font-size:14.5px;color:var(--muted);margin-top:4px}
+.prov .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.msg{white-space:pre-wrap;background:var(--panel);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:14.5px;border:1px solid var(--line)}
+.notice{background:var(--tint-gold);border-radius:16px;padding:14px 16px;font-size:15px;margin-top:6px}
+.ok{background:var(--tint-aqua);border-radius:16px;padding:16px;margin-top:18px;color:var(--ink)}
+.ok b{display:block;font-family:var(--font-display);font-size:19px;margin-bottom:4px}
+</style>
+
+<section class="card" id="members-teaser" style="background:linear-gradient(120deg,var(--tint-gold),var(--tint-pink) 60%,var(--tint-aqua));border:0">
+  <div class="eyebrow">For NeuroZesTea members</div>
+  <h2 style="margin:6px 0 8px">Don't want to keep track of all this alone?</h2>
+  <p style="margin-bottom:10px">Members get <b>My Care Journey</b>: a tracker for every provider you contact, a script for the insurance call, ready-to-send follow-ups, and waitlist reminders.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
+    <a class="btn" href="https://portal.theorbitsuite.com/communities/groups/neurozestea/home">Join NeuroZesTea · $19/month</a>
+    <a class="btn ghost" href="https://portal.theorbitsuite.com/communities/groups/neurozestea/home">I'm a member</a>
+  </div>
+</section>
+<p class="notice" id="verifyNote" style="margin-top:0">Provider details come from public listings and were last checked in December 2026. Some came from older directories, so always confirm phone numbers, ages served and which insurance is accepted. Being listed here is not an endorsement.</p>
+
+</div></main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:14px;color:var(--muted);background:var(--panel)}
+</style>
+<footer><div class="wrap">
+  <p><b style="color:var(--ink)">Not medical advice.</b> Find ABA helps you reach providers. It can't diagnose, recommend a treatment, or promise coverage. Your pediatrician and insurance plan are the best sources for what your child qualifies for. If something is urgent, call your child's doctor.</p>
+</div></footer>
+
+<script>
+/* ---------- Setup ----------
+   WEBHOOK_URL: paste your GoHighLevel inbound-webhook URL here before you publish on GitHub Pages.
+   While it is empty the page runs in preview mode and sends nothing. */
+var WEBHOOK_URL = "";
+
+/* Provider directory. Edit this list as you verify providers.
+   email: add a provider's intake email once they confirm they want referrals; until then parents get the phone, website and a ready-to-copy message.
+   src: where the listing came from. */
+var PROVIDERS = [
+ {id:"applied-behavioral-learning",name:"Applied Behavioral Learning",city:"Lakeland",addr:"145 E Edgewood Dr, Lakeland, FL 33803",phone:"(863) 619-2809",web:"https://www.applied-behavioral.com",email:"",settings:["center","home"],ages:[0,18],serves:["Lakeland"],insurance:"",note:"In-clinic and home-based ABA.",src:"Local resource list (2022)"},
+ {id:"autism-learning-partners",name:"Autism Learning Partners",city:"Lakeland",addr:"304 E Pine St, Suite 1009, Lakeland, FL 33801",phone:"(855) 295-3276 ext. 276",web:"https://www.autismlearningpartners.com/services/",email:"",settings:["home"],ages:null,serves:["Lakeland"],insurance:"",note:"In-home ABA for children and adults, with an office in Lakeland.",src:"Local resource list (2022)"},
+ {id:"holladay-cds",name:"Holladay Child Development Services",city:"Lakeland",addr:"5302 S Florida Ave, Suite 205, Lakeland, FL 33813",phone:"(863) 937-8067",web:"http://www.hcds.org/",email:"",settings:["center"],ages:[2,12],serves:["Lakeland"],insurance:"",note:"In-clinic ABA; listing says an autism diagnosis is needed.",src:"Local resource list (2022)"},
+ {id:"trek-behavioral",name:"Trek Behavioral Services",city:"Lakeland",addr:"600 Lake Hollingsworth Dr, Lakeland, FL 33803",phone:"(863) 665-7300",web:"https://trekbehavioralservices.com/",email:"",settings:["center"],ages:[2,12],serves:["Lakeland"],insurance:"",note:"In-clinic ABA.",src:"Local resource list (2022)"},
+ {id:"noble-behavior",name:"Noble Behavior",city:"Winter Haven",addr:"116 Bates Ave SW, Winter Haven, FL 33880",phone:"(727) 265-5394",web:"https://www.noblebehavior.com/",email:"",settings:["center"],ages:[2,15],serves:["Winter Haven"],insurance:"",note:"In-clinic ABA for children with autism.",src:"Local resource list (2022); Heartland for Children"},
+ {id:"healthpro-lakeland",name:"HealthPRO Pediatrics (Lakeland)",city:"Lakeland",addr:"1818 Harden Blvd, Suite 160, Lakeland, FL 33803",phone:"(863) 683-4726",web:"https://www.healthpro-heritage.com/pediatrics/lakeland-fl",email:"",settings:["center"],ages:null,serves:["Lakeland"],insurance:"",note:"ABA plus occupational, speech and physical therapy under one roof.",src:"Provider website"},
+ {id:"acorn-health-lakeland",name:"Acorn Health ABA Therapy (Lakeland)",city:"Lakeland",addr:"Lakeland, FL",phone:"(863) 277-6201",web:"",email:"",settings:["center","home"],ages:null,serves:["Lakeland","Davenport"],insurance:"",note:"ABA provider with a Lakeland location; also hiring in Davenport. Confirm settings and service area.",src:"Business listing"},
+ {id:"amani-path-aba",name:"Amani Path ABA",city:"Davenport",addr:"8220 Matisse St, Davenport, FL 33896",phone:"",web:"",email:"",settings:["center","home"],ages:null,serves:["Davenport","Poinciana","Haines City"],insurance:"",note:"Founded by a mother of twin sons with autism. Contact details need to be confirmed.",src:"Business listing"},
+ {id:"aba-centers-florida",name:"ABA Centers of Florida",city:"Haines City",addr:"Haines City and Lakeland locations",phone:"",web:"https://abacentersfl.com",email:"",settings:["center","home","school"],ages:null,serves:["Haines City","Lakeland","Davenport","Poinciana"],insurance:"",note:"Offers ABA in homes, schools and clinics. Their site covers Florida insurance and Healthy Kids.",src:"Provider website; job postings"},
+ {id:"team-pbs",name:"Team PBS",city:"Polk County",addr:"Serves cities across Polk County",phone:"",web:"https://www.teampbs.com/us/en/services/caregivers/fl/polk",email:"",settings:["home","school"],ages:null,serves:["ALL_POLK"],insurance:"Lists Aetna, BCBS of Florida and Cigna.",accepts:["aetna","bcbs","blue cross","florida blue","cigna"],note:"Has an online 'Apply for ABA Therapy' referral form on their site.",src:"Provider website",noMedicaid:true},
+ {id:"able",name:"Applied Behavioral Learning Experiences (ABLE)",city:"Lakeland",addr:"454 W Pipkin Rd, Lakeland, FL 33813",phone:"",web:"",email:"",settings:["home"],ages:null,serves:["ALL_POLK"],insurance:"",note:"In-home ABA across Central Florida. Contact details need to be confirmed.",src:"Heartland for Children; business listing"},
+ {id:"hope-center",name:"Hope Center for Behavior Change",city:"Lakeland",addr:"Serves Lakeland, Winter Haven and Orlando areas",phone:"",web:"https://hopecenterforbehaviorchange.com",email:"",settings:["home","school"],ages:null,serves:["Lakeland","Winter Haven","Auburndale","Bartow"],insurance:"Lists the plans it accepts. Says it does not take Medicaid.",note:"Home, school and daycare services.",src:"Provider website",noMedicaid:true}
+];
+
+var AGE_MID = {"Under 2":1,"2–3":2.5,"4–5":4.5,"6–8":7,"9–12":10.5,"13–17":15,"18+":18};
+var INS_LABEL = {medicaid:"Florida Medicaid",healthykids:"Florida Healthy Kids",private:"Private or employer insurance",tricare:"TRICARE",none:"No coverage / paying myself",unsure:"Not sure yet"};
+var DX_LABEL = {yes:"has a formal diagnosis",waiting:"is waiting on an evaluation","not-yet":"does not have a diagnosis yet"};
+var SET_LABEL = {home:"at home",center:"at a center or clinic",school:"at school or daycare"};
+
+var $ = function(id){return document.getElementById(id)};
+function el(tag, cls, text){var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e}
+function checked(name){return Array.prototype.slice.call(document.querySelectorAll('input[name="'+name+'"]:checked')).map(function(i){return i.value})}
+
+var answers = null, matches = [];
+
+$("ins").addEventListener("change", function(){ $("carrierWrap").hidden = !this.value || this.value==="none" });
+$("hasSecondary").addEventListener("change", function(){ $("secondaryWrap").hidden = !this.checked });
+
+/* ---------- Insurance Wallet (carrier and plan type only, kept on this device) ---------- */
+var WKEY = "nz-wallet";
+function wload(){ try{ return JSON.parse(localStorage.getItem(WKEY)||"null"); }catch(e){ return null; } }
+function applyWallet(w){
+  if(!w || !w.ins) return;
+  $("ins").value = w.ins; $("ins").dispatchEvent(new Event("change"));
+  $("carrier").value = w.carrier||"";
+  if(w.secondary){ $("hasSecondary").checked = true; $("secondaryWrap").hidden = false; $("secondary").value = w.secondary; }
+  $("saveWallet").checked = true; $("walletBanner").hidden = false;
+}
+$("walletClear").addEventListener("click", function(){
+  try{ localStorage.removeItem(WKEY); }catch(e){}
+  $("walletBanner").hidden = true; $("saveWallet").checked = false;
+  $("ins").value = ""; $("carrier").value = ""; $("carrierWrap").hidden = true;
+  $("hasSecondary").checked = false; $("secondary").value = ""; $("secondaryWrap").hidden = true;
+});
+applyWallet(wload());
+/* Until a webhook is connected, this page never sends anything: parents copy each message instead. */
+if(!WEBHOOK_URL){
+  $("sendHead").textContent = "Personalize your messages";
+  $("sendSub").textContent = "Add your name and contact details so each message is ready to copy. Nothing is sent from this page.";
+  $("consentWrap").hidden = true; $("sendBtn").hidden = true;
+}
+$("prior").addEventListener("change", function(){ $("reasonWrap").hidden = this.value==="no" || this.value==="" });
+
+/* Insurance is the first filter. "listed" only when the provider's own site names the parent's carrier; everything else stays unverified. */
+function insuranceFit(p, a){
+  if(a.ins==="medicaid" && p.noMedicaid) return {state:"no",tag:"Says it doesn't take Medicaid",why:""};
+  if(a.ins==="none") return {state:"pending",tag:"Self-pay: ask about rates",why:""};
+  var c = (a.carrier||"").toLowerCase();
+  if(p.accepts && c){
+    var hit = p.accepts.some(function(k){return c.indexOf(k)>-1});
+    if(hit) return {state:"listed",tag:"Your insurance company is listed ✓",why:"Their site lists your insurance company"};
+    return {state:"notlisted",tag:"Not on their listed plans",why:""};
+  }
+  return {state:"pending",tag:"Insurance: pending verification",why:""};
+}
+
+function score(p, a){
+  var s = 0, why = [], tags = [];
+  var inCity = p.serves.indexOf(a.city)>-1, allPolk = p.serves.indexOf("ALL_POLK")>-1;
+  var polk = a.city!=="Outside Polk County";
+  if(inCity){ s+=40; why.push("Serves "+a.city); tags.push(["In "+a.city,"good"]); }
+  else if(allPolk && polk){ s+=25; why.push("Covers Polk County"); tags.push(["Covers Polk","good"]); }
+  else if(a.city==="Other Polk County" || (polk && p.city!=="Lakeland" && false)){ s+=8; }
+  else if(polk){ s+=4; why.push("Based in "+p.city+", so check the drive or service area"); tags.push(["Based in "+p.city,""]); }
+  else { s+=0; }
+  var overlap = a.settings.filter(function(x){return p.settings.indexOf(x)>-1});
+  if(a.settings.length){
+    if(overlap.length){ s+=25; why.push("Offers ABA "+overlap.map(function(x){return SET_LABEL[x]}).join(" and ")); }
+    else { s-=20; tags.push(["Different setting","warn"]); }
+  }
+  p.settings.forEach(function(x){ tags.push([{home:"Home-based",center:"Center-based",school:"School-based"}[x],""]); });
+  var mid = AGE_MID[a.age];
+  if(p.ages){
+    if(mid>=p.ages[0] && mid<=p.ages[1]){ s+=15; why.push("Serves ages "+p.ages[0]+"–"+p.ages[1]); }
+    else { s-=40; tags.push(["Ages "+p.ages[0]+"–"+p.ages[1]+" only","warn"]); }
+  }
+  var fit = insuranceFit(p,a);
+  if(fit.state==="listed"){ s+=40; tags.unshift([fit.tag,"good"]); if(fit.why) why.unshift(fit.why); }
+  else if(fit.state==="no"){ s-=60; tags.unshift([fit.tag,"warn"]); }
+  else if(fit.state==="notlisted"){ s-=25; tags.unshift([fit.tag,"warn"]); }
+  else { tags.unshift([fit.tag,""]); }
+  return {p:p,score:s,why:why,tags:tags,fit:fit};
+}
+
+function getAnswers(){
+  return {childName:$("childName").value.trim(),age:$("age").value,city:$("city").value,ins:$("ins").value,carrier:$("carrier").value.trim(),secondary:$("hasSecondary").checked?$("secondary").value.trim():"",dx:$("dx").value,settings:checked("setting"),avail:checked("avail"),needs:checked("need"),urgency:$("urgency").value,prior:$("prior").value,reason:$("reason").value.trim(),notes:$("notes").value.trim()};
+}
+
+$("intake").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var a = getAnswers(), e = $("e1");
+  if(!a.age||!a.city||!a.ins||!a.dx){ e.textContent="Please choose an age, where you live, how you'll pay, and where you are with a diagnosis."; e.hidden=false; return; }
+  e.hidden = true; answers = a;
+  try{ if($("saveWallet").checked) localStorage.setItem(WKEY, JSON.stringify({ins:a.ins,carrier:a.carrier,secondary:a.secondary})); else localStorage.removeItem(WKEY); }catch(err){}
+  matches = PROVIDERS.map(function(p){return score(p,a)}).filter(function(m){return m.score>-30}).sort(function(x,y){return y.score-x.score});
+  renderResults();
+  $("results").hidden = false;
+  $("results").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+function referralText(p, a, contact){
+  var kid = a.childName ? a.childName : "my child";
+  var lines = [
+    "Hello "+p.name+",",
+    "",
+    "I'm "+(contact.name||"[your name]")+", the parent of "+kid+" (age "+a.age+"). We live in "+a.city+", FL and are looking for ABA services.",
+    "",
+    "Coverage: "+INS_LABEL[a.ins]+(a.carrier?" ("+a.carrier+")":"")+(a.secondary?"; secondary: "+a.secondary:""),
+    "Diagnosis: my child "+DX_LABEL[a.dx],
+    "Preferred setting: "+(a.settings.length?a.settings.map(function(x){return SET_LABEL[x]}).join(", "):"open to options"),
+    "Availability: "+(a.avail.length?a.avail.join(", "):"flexible")
+  ];
+  if(a.urgency) lines.push("Timing: "+a.urgency.toLowerCase());
+  if(a.prior==="switch") lines.push("Previous ABA: yes, we are looking for a new provider"+(a.reason?" ("+a.reason+")":""));
+  else if(a.prior==="add") lines.push("Previous ABA: yes, we are comparing options"+(a.reason?" ("+a.reason+")":""));
+  else if(a.prior==="no") lines.push("Previous ABA: none, this would be our first time");
+  if(a.needs.length) lines.push("Helpful to know: "+a.needs.join("; "));
+  if(a.notes) lines.push("Also: "+a.notes);
+  lines.push("", "Are you accepting new clients, and what is your current waitlist? What do you need from us to start intake?", "", "You can reach me at "+(contact.email||"[your email]")+(contact.phone?" or "+contact.phone:"")+" (best by: "+(contact.pref||"email").toLowerCase()+").", "", "Thank you,", contact.name||"[your name]", "Sent through NeuroZesty Find ABA with my permission.");
+  return lines.join("\n");
+}
+function contactNow(){return {name:$("pName").value.trim(),email:$("pEmail").value.trim(),phone:$("pPhone").value.trim(),pref:$("pPref").value}}
+
+function renderResults(){
+  var list = $("list"); list.textContent="";
+  var n = matches.length;
+  $("resHead").textContent = n ? "Providers that may fit" : "No close matches yet";
+  $("resSub").textContent = n
+    ? (WEBHOOK_URL ? "Ranked by insurance fit first, then location, setting and age. The top three are pre-checked. Uncheck any you don't want to contact." : "Ranked by insurance fit first, then location, setting and age. Copy a message to send it yourself, or call the provider.")
+    : "Try changing the setting or location. Our list is growing, and we'll add more Polk County providers.";
+  matches.forEach(function(m,i){
+    var p = m.p, card = el("div","prov"+(i<3?" top":""));
+    var h = el("div","prov-h");
+    var cb = el("input"); cb.type="checkbox"; cb.id="pick-"+p.id; cb.value=p.id; cb.checked = i<3 && m.score>=25; cb.setAttribute("aria-label","Send my request to "+p.name); if(!WEBHOOK_URL) cb.style.display="none";
+    var hd = el("div"); var t = el("h3",null,p.name); hd.appendChild(t);
+    h.appendChild(cb); h.appendChild(hd); card.appendChild(h);
+    var tags = el("div","tags"); m.tags.forEach(function(t){ if(t[0]) tags.appendChild(el("span","tag "+t[1],t[0])) }); card.appendChild(tags);
+    var meta = [p.addr, p.phone].filter(Boolean).join(" · ");
+    if(meta) card.appendChild(el("p","meta",meta));
+    card.appendChild(el("p","meta",p.note));
+    card.appendChild(el("p","why","Insurance: "+(p.insurance?p.insurance+" ":"")+(m.fit.state==="listed"?"Their site names your insurance company, but confirm your exact plan and that they're in-network before applying.":"Not verified. Confirm your plan with the provider before applying.")));
+    card.appendChild(el("p","why","Listing checked December 2026 from: "+p.src+". Openings and waitlists are unconfirmed."));
+    if(m.why.length) card.appendChild(el("p","why","Why it fits: "+m.why.join(" · ")));
+    var acts = el("div","acts");
+    if(p.web){ var w=el("a","btn ghost sm","Visit website"); w.href=p.web; w.target="_blank"; w.rel="noopener"; acts.appendChild(w); }
+    if(p.phone){ var c=el("a","btn ghost sm","Call "+p.phone.split(" ext")[0]); c.href="tel:"+p.phone.replace(/[^\d+]/g,""); acts.appendChild(c); }
+    var show = el("button","btn ghost sm","See my message"); show.type="button";
+    var box = el("div","msg"); box.hidden = true;
+    show.addEventListener("click", function(){ box.textContent = referralText(p,answers,contactNow()); box.hidden = !box.hidden; });
+    var copy = el("button","btn ghost sm","Copy message"); copy.type="button";
+    copy.addEventListener("click", function(){
+      var txt = referralText(p,answers,contactNow());
+      try{ navigator.clipboard.writeText(txt).then(function(){copy.textContent="Copied"; setTimeout(function(){copy.textContent="Copy message"},1800)}, function(){box.textContent=txt; box.hidden=false}); }
+      catch(e){ box.textContent=txt; box.hidden=false; }
+    });
+    acts.appendChild(show); acts.appendChild(copy);
+    card.appendChild(acts); card.appendChild(box); list.appendChild(card);
+  });
+}
+
+$("editBtn").addEventListener("click", function(){ $("intake").scrollIntoView({behavior:"smooth"}) });
+
+$("send").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  if(!WEBHOOK_URL) return;
+  var e = $("e2"), c = contactNow();
+  var picked = matches.filter(function(m){return $("pick-"+m.p.id) && $("pick-"+m.p.id).checked}).map(function(m){return m.p});
+  if(!picked.length){ e.textContent="Check at least one provider above."; e.hidden=false; return; }
+  if(!c.name || !/^\S+@\S+\.\S+$/.test(c.email)){ e.textContent="Please add your name and a valid email so providers can reach you."; e.hidden=false; return; }
+  if(!$("c1").checked || !$("c2").checked){ e.textContent="Please check both boxes to continue."; e.hidden=false; return; }
+  e.hidden = true;
+  var payload = {
+    source:"neurozesty-find-aba", submittedAt:new Date().toISOString(),
+    parent:c,
+    child:{firstName:answers.childName,ageBand:answers.age,city:answers.city},
+    coverage:{type:INS_LABEL[answers.ins],carrier:answers.carrier,secondary:answers.secondary},
+    diagnosisStatus:DX_LABEL[answers.dx], settings:answers.settings, availability:answers.avail, needs:answers.needs, urgency:answers.urgency, previousABA:answers.prior, reasonForChange:answers.reason, notes:answers.notes,
+    providers:picked.map(function(p){return {id:p.id,name:p.name,email:p.email||"",phone:p.phone||"",web:p.web||""}}),
+    messages:picked.map(function(p){return {provider:p.name,text:referralText(p,answers,c)}}),
+    consent:{shareWithSelectedProviders:true,notMedicalAdvice:true,at:new Date().toISOString()}
+  };
+  var done = $("done"); done.hidden=false; done.textContent="";
+  var btn = $("sendBtn");
+  if(!WEBHOOK_URL){
+    var box = el("div","ok"); box.appendChild(el("b",null,"Preview mode: nothing was sent"));
+    box.appendChild(el("p",null,"This page isn't connected to your inbox yet. Use 'Copy message' on each provider above to send it yourself, or call them directly."));
+    done.appendChild(box); return;
+  }
+  btn.disabled = true; btn.textContent="Sending…";
+  fetch(WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}).then(function(r){
+    if(!r.ok) throw new Error("bad status");
+    var box = el("div","ok"); box.appendChild(el("b",null,"Request received"));
+    box.appendChild(el("p",null,"The NeuroZesty team will reach out to the providers you checked. Expect replies at "+c.email+". Providers answer on their own timelines, and you can also call or use the message buttons above."));
+    done.appendChild(box); btn.textContent="Sent";
+  }).catch(function(){
+    btn.disabled=false; btn.textContent="Send to checked providers";
+    var box = el("div","ok"); box.style.background="var(--tint-pink)"; box.appendChild(el("b",null,"That didn't go through"));
+    box.appendChild(el("p",null,"Nothing was sent. Please try again, or copy each message and send it yourself."));
+    done.appendChild(box);
+  });
+});
+</script>
+<script src="site-search.js" defer></script>
+</body>
+</html>

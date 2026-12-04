@@ -175,5 +175,6 @@ function renderSupports(){const host=document.getElementById('supportRows');host
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.querySelectorAll('[data-key]').forEach(el=>el.addEventListener('input',()=>saveData()));document.querySelectorAll('.nav button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-selected','false'));document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));btn.setAttribute('aria-selected','true');document.getElementById(btn.dataset.page).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}));loadData();
 </script>
+<script src="site-search.js" defer></script>
 </body>
 </html>
