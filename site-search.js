@@ -7,7 +7,7 @@
   window.__nzSearch = true;
 
   var SEED = ['index.html', 'find-aba.html', 'college-to-career.html', 'journal.html', 'preorder.html'];
-  var KEY = 'nz-search-v1';
+  var KEY = 'nz-search-v2';
   var idx = null, loading = null, opener = null;
 
   /* ---------- styles ---------- */
@@ -58,7 +58,8 @@
       var m = /^(?![a-z]+:|\/\/|#)([\w\-\/]+\.html)(?:#.*)?$/i.exec(h);
       if (m && links.indexOf(m[1]) < 0) links.push(m[1]);
     });
-    doc.querySelectorAll('script,style,noscript,svg,template,[hidden],header,nav').forEach(function (n) { n.remove(); });
+    doc.querySelectorAll('script,style,noscript,svg,template,header,nav').forEach(function (n) { n.remove(); });
+    doc.querySelectorAll('[hidden]').forEach(function (n) { if (!/^view-/.test(n.id || '')) n.remove(); });
     var title = clean(doc.title || '').replace(/\s*[|–—-]\s*(NeuroZesty.*|Find ABA)$/i, '') || url;
     var out = [];
     doc.querySelectorAll('h1,h2,h3,h4').forEach(function (h) {
