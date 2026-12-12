@@ -12,6 +12,11 @@ var items=[
 ['ORBIT: learn about your student through data',h('#about'),'p'],
 ['Shop for merch',h('#merch'),'a']
 ];
+var social=[
+['Instagram','https://www.instagram.com/officialneurozesty/'],
+['Facebook',''],
+['YouTube','']
+].filter(function(x){return x[1]});
 var css='#zh{position:relative;z-index:50;max-width:760px;margin:40px auto 0;padding:0 16px 28px;font-family:inherit}'+
 '#zh .zh-in{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid #e3ddf3;border-radius:22px;padding:14px 16px}'+
 '#zh .zh-kid{width:72px;height:72px;border-radius:50%;border:3px solid #534AB7;background:#fff3e0;flex:none;overflow:hidden;padding:0;cursor:pointer}'+
@@ -29,7 +34,7 @@ var css='#zh{position:relative;z-index:50;max-width:760px;margin:40px auto 0;pad
 function build(){
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 var d=document.createElement('aside');d.id='zh';d.setAttribute('aria-label','Not sure where to go? Pick what you want to do');
-var btns=items.map(function(i){return '<a class="zh-b '+i[2]+'" href="'+i[1]+'">'+i[0]+'</a>'}).join('');
+var btns=items.map(function(i){return '<a class="zh-b '+i[2]+'" href="'+i[1]+'">'+i[0]+'</a>'}).join('')+social.map(function(i){return '<a class="zh-b k" target="_blank" rel="noopener" href="'+i[1]+'">Follow us on '+i[0]+'</a>'}).join('');
 d.innerHTML='<div class="zh-in"><button type="button" class="zh-kid" aria-expanded="true" aria-controls="zh-list" aria-label="Show or hide the menu"><img src="images/tizzy-helper.webp" alt="" width="72" height="72"></button><div class="zh-body"><p class="zh-q">Not sure where to go from here?</p><p class="zh-s">What are you wanting to do?</p><div class="zh-list" id="zh-list">'+btns+'</div></div></div>';
 document.body.appendChild(d);
 var k=d.querySelector('.zh-kid');
