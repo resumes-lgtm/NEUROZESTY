@@ -9,6 +9,7 @@ var items=[
 ['Job coaching for my student','resume-chic.html#request-coaching','t'],
 ['Career pathways',h('#pathways'),'t'],
 ['Career games',h('#games'),'t'],
+['ORBIT: learn about your student through data',h('#about'),'p'],
 ['Shop for merch',h('#merch'),'a']
 ];
 var css='#zh{position:relative;z-index:50;max-width:760px;margin:40px auto 0;padding:0 16px 28px;font-family:inherit}'+
