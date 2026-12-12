@@ -1,5 +1,7 @@
 (function(){
 if(window.__zh)return;window.__zh=1;
+var cs=document.currentScript;var CH=(cs&&cs.getAttribute('data-char'))||'tizzy';
+var CHARS={tizzy:'Tizzy',neurotypie:'Neurotypie',ally:'Ally',lexie:'Lexie'};if(!CHARS[CH])CH='tizzy';
 var onHome=/(^|\/)(index\.html)?$/.test(location.pathname);
 function h(p){return onHome&&p.charAt(0)==='#'?p:'index.html'+p}
 var items=[
@@ -21,7 +23,7 @@ var social=[
 var css='#zh{position:relative;z-index:50;max-width:900px;margin:70px auto 0;padding:0 16px 28px;font-family:inherit}'+
 '#zh .zh-in{display:flex;gap:6px;align-items:flex-end;background:#fff;border:1px solid #e3ddf3;border-radius:22px;padding:16px 18px 16px 0}'+
 '#zh .zh-kid{width:190px;flex:none;align-self:flex-end;margin:-50px 0 -16px 0;padding:0;border:0;background:none;cursor:pointer;line-height:0}'+
-'#zh .zh-kid img{width:100%;height:auto;display:block}'+
+'#zh .zh-kid img{width:auto;height:auto;max-width:100%;max-height:270px;display:block;margin:0 auto}'+
 '#zh .zh-body{flex:1;min-width:0;padding-top:4px}'+
 '#zh .zh-q{font-weight:700;font-size:16px;margin:0 0 2px;color:#26215C}'+
 '#zh .zh-s{font-size:14px;margin:0 0 8px;color:#555}'+
@@ -36,7 +38,7 @@ function build(){
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 var d=document.createElement('aside');d.id='zh';d.setAttribute('aria-label','Not sure where to go? Pick what you want to do');
 var btns=items.map(function(i){return '<a class="zh-b '+i[2]+'" href="'+i[1]+'">'+i[0]+'</a>'}).join('')+social.map(function(i){return '<a class="zh-b k" target="_blank" rel="noopener" href="'+i[1]+'">Follow NeuroZesty on '+i[0]+'</a>'}).join('');
-d.innerHTML='<div class="zh-in"><button type="button" class="zh-kid" aria-expanded="true" aria-controls="zh-list" aria-label="Show or hide the menu"><img src="images/tizzy-helper.webp" alt="" width="472" height="560"></button><div class="zh-body"><p class="zh-q">Not sure where to go from here?</p><p class="zh-s">What are you wanting to do?</p><div class="zh-list" id="zh-list">'+btns+'</div></div></div>';
+d.innerHTML='<div class="zh-in"><button type="button" class="zh-kid" aria-expanded="true" aria-controls="zh-list" aria-label="Show or hide the menu"><img src="images/helper-'+CH+'.webp" alt="" width="472" height="560"></button><div class="zh-body"><p class="zh-q">Not sure where to go from here?</p><p class="zh-s">What are you wanting to do?</p><div class="zh-list" id="zh-list">'+btns+'</div></div></div>';
 document.body.appendChild(d);
 var k=d.querySelector('.zh-kid');
 k.addEventListener('click',function(){var c=d.classList.toggle('zh-closed');k.setAttribute('aria-expanded',c?'false':'true')});

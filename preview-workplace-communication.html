@@ -12,5 +12,5 @@
 <footer class="footer"><div class="wrap footrow"><div><img class="footlogo" src="images/nz-logo-1.webp" alt="NeuroZesty™"><p>This is a free learning preview. NeuroZesty™ courses are learning tools, not therapy, medical, legal or financial advice.</p></div><a href="workplace-readiness-bundle.html">Explore the full bundle →</a></div></footer>
 <script>
 const task=document.getElementById("task"),deadline=document.getElementById("deadline"),question=document.getElementById("question"),out=document.getElementById("output");function build(){const t=task.value.trim()||"[task]",d=deadline.value.trim()||"[deadline]",q=question.value.trim()||"what you’d like me to do next";out.textContent="Hi, I want to make sure I handle "+t+" correctly. Could you clarify "+q+"? Also, when would you like me to complete it (for example, "+d+")? Thank you.";}document.getElementById("make").addEventListener("click",build);document.getElementById("copy").addEventListener("click",async()=>{if(!out.textContent)build();try{await navigator.clipboard.writeText(out.textContent);document.getElementById("copymsg").textContent="Message copied."}catch(e){document.getElementById("copymsg").textContent="Select and copy the message above."}});build();
-</script><script src="zesty-helper.js" defer></script>
+</script><script src="zesty-helper.js" data-char="neurotypie" defer></script>
 </body></html>
