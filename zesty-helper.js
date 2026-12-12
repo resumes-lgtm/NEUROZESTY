@@ -18,9 +18,9 @@ var social=[
 ['Facebook',''],
 ['YouTube','']
 ].filter(function(x){return x[1]});
-var css='#zh{position:relative;z-index:50;max-width:820px;margin:70px auto 0;padding:0 16px 28px;font-family:inherit}'+
+var css='#zh{position:relative;z-index:50;max-width:900px;margin:70px auto 0;padding:0 16px 28px;font-family:inherit}'+
 '#zh .zh-in{display:flex;gap:6px;align-items:flex-end;background:#fff;border:1px solid #e3ddf3;border-radius:22px;padding:16px 18px 16px 0}'+
-'#zh .zh-kid{width:230px;flex:none;align-self:flex-end;margin:-70px 0 -16px 0;padding:0;border:0;background:none;cursor:pointer;line-height:0}'+
+'#zh .zh-kid{width:190px;flex:none;align-self:flex-end;margin:-50px 0 -16px 0;padding:0;border:0;background:none;cursor:pointer;line-height:0}'+
 '#zh .zh-kid img{width:100%;height:auto;display:block}'+
 '#zh .zh-body{flex:1;min-width:0;padding-top:4px}'+
 '#zh .zh-q{font-weight:700;font-size:16px;margin:0 0 2px;color:#26215C}'+
