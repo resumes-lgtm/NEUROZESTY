@@ -93,7 +93,7 @@ footer div{max-width:820px;margin:auto}
 
 <section id="quiz" class="hidden" aria-labelledby="quiz-title">
 <div class="progress-wrap">
-<div class="progress-copy"><span id="quiz-title">Your interests</span><span id="progress-text">Question 1 of 12</span></div>
+<div class="progress-copy"><span id="quiz-title" tabindex="-1">Your interests</span><span id="progress-text">Question 1 of 12</span></div>
 <progress id="progress" max="12" value="0" aria-label="Quiz progress">0 of 12</progress>
 </div>
 <div class="panel">
@@ -190,7 +190,7 @@ var next=document.getElementById("next"),back=document.getElementById("back");
 function showQuestion(){
 var q=questions[index],field=document.createElement("fieldset");
 field.className="question";
-var legend=document.createElement("legend");legend.textContent=q.text;field.appendChild(legend);
+var legend=document.createElement("legend");legend.textContent=q.text;legend.tabIndex=-1;field.appendChild(legend);
 var options=[
 {value:2,title:"Yes, I enjoy this",hint:"I like doing this or would like to try it."},
 {value:1,title:"Maybe or sometimes",hint:"I’m not sure yet, or it depends."},
@@ -207,7 +207,7 @@ input.addEventListener("change",function(){answers[index]=input.value;next.disab
 });
 field.appendChild(list);area.replaceChildren(field);
 document.getElementById("progress-text").textContent="Question "+(index+1)+" of "+questions.length;
-document.getElementById("progress").value=index;
+document.getElementById("progress").value=index+1;
 back.disabled=index===0;next.textContent=index===questions.length-1?"See my snapshot":"Next";
 next.disabled=!answers[index];
 feedback.textContent="";
