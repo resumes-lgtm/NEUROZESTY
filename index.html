@@ -59,8 +59,8 @@ header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.92
 .links a:not(.btn) { text-decoration: none; color: var(--muted); }
 .links a:not(.btn):hover { color: var(--ink); }
 .links .btn { padding: 11px 18px; font-size: 14px; }
-.brand{flex:none;white-space:nowrap} .links a[href='#how'],.links a[href='#pathways']{display:none}
-@media (max-width: 980px) { .links .btn{display:none} }
+.brand{flex:none;white-space:nowrap}
+@media (max-width: 1100px) { .links .btn{display:none} }
 @media (max-width: 1180px) { .links{gap:14px;font-size:14px} .links .btn{padding:10px 14px;font-size:13px} .brand small{display:none} }
 @media (max-width: 860px) { .links a:not(.btn) { display: none; } .links a.keep:not(.btn) { display: inline; } .brand small { display: none; } }
 
@@ -382,7 +382,7 @@ footer { background: #F6F8FD; padding: 30px 0; font-size: 14px; color: var(--mut
 .ddmenu{position:absolute;right:0;top:calc(100% + 10px);min-width:270px;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:8px;box-shadow:0 14px 40px rgba(27,47,107,.14);display:grid;gap:2px;z-index:30}
 .mm{display:none}
 .mmh{padding:10px 14px 4px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-@media(max-width:860px){.mm{display:block}#pt{display:none}#mmmenu{max-height:calc(100vh - 100px);overflow-y:auto;-webkit-overflow-scrolling:touch}.links a.keep:not(.btn){display:none}}
+@media(max-width:860px){.mm{display:block}#pt,#ct{display:none}#mmmenu{max-height:calc(100vh - 100px);overflow-y:auto;-webkit-overflow-scrolling:touch}.links a.keep:not(.btn){display:none}}
 .ddmenu[hidden]{display:none}
 .links .ddmenu a:not(.btn){display:grid;gap:2px;padding:10px 14px;border-radius:14px;color:var(--ink);text-decoration:none}
 .links .ddmenu a:not(.btn):hover{background:var(--panel)}
@@ -961,85 +961,90 @@ body.gmcalm .gm-arena{filter:saturate(.85)}
       <div class="dd mm" id="mm">
         <button type="button" class="ddbtn" id="mmbtn" aria-expanded="false" aria-controls="mmmenu">Menu <span aria-hidden="true">☰</span></button>
         <div class="ddmenu" id="mmmenu" hidden>
-          <a href="#start"><b>Start here</b></a>
-          <details class="mmg" open>
-            <summary>Shop</summary>
-            <a href="#merch"><b>Shop all</b></a>
-            <a href="preorder.html"><b>Pre-order planners &amp; workbooks</b></a>
-            <a href="#merch-shirts"><b>NeuroZesTees</b></a>
-            <a href="#merch-neuronotes"><b>NeuroNotes journals</b></a>
-            <a href="#merch-planners"><b>Neuro Planners</b> <small>Coming soon</small></a>
-            <a href="#merch-gear"><b>School Gear</b> <small>Coming soon</small></a>
-            <a href="#merch-kits"><b>Learning to Life Kits</b> <small>Coming soon</small></a>
-            <a href="#newsletter"><b>Get The Zesty Scoop newsletter</b></a>
-          </details>
-          <details class="mmg">
-            <summary>Learn &amp; play</summary>
-            <a href="#career-prep"><b>Career Intelligence Academy (CINA)</b></a>
-            <a href="#games"><b>Career games</b></a>
-            <a href="#quizzes"><b>Quizzes</b></a>
-            <a href="#zesty-quiz"><b>Find my zesty</b></a>
-          </details>
-          <details class="mmg">
-            <summary>Parent tools</summary>
-            <a href="find-aba.html"><b>CareMatch™: Find ABA</b></a>
-            <a href="#neurozestea"><b>NeuroZesTea forum</b></a>
-            <a href="#serious-stuff"><b>The Serious Stuff</b></a>
-            <a href="#things-to-know"><b>Things nobody told you</b></a>
-            <a href="#iep"><b>IEP Translator</b></a>
-            <a href="#iep-example"><b>Example IEP</b></a>
-            <a href="#iep-asks"><b>What to ask for in an IEP</b></a>
-            <a href="#iep-check"><b>Is the IEP being followed?</b></a>
-            <a href="#iep-promotion"><b>Third grade promotion</b></a>
-            <a href="#step-up"><b>Step Up For Students</b></a>
-            <a href="#public-vs-private"><b>Public vs. private school</b></a>
-            <a href="college-to-career.html"><b>College to Career</b> <small>Members only</small></a>
-          </details>
-          <details class="mmg">
-            <summary>Pathways</summary>
-            <a href="#pw-school"><b>School &amp; the IEP</b></a>
-            <a href="#pw-life"><b>Managing daily life</b></a>
-            <a href="#pw-career"><b>Future job &amp; career</b></a>
-            <a href="#pw-money"><b>Money &amp; investing</b></a>
-            <a href="#pw-grow"><b>Growing up &amp; puberty</b></a>
-            <a href="#pw-safe"><b>Staying safe online</b></a>
-            <a href="#pw-community"><b>Community</b></a>
-          </details>
-          <details class="mmg">
-            <summary>About NeuroZesty</summary>
-            <a href="#top"><b>Home</b></a>
-            <a href="#about"><b>About</b></a>
-            <a href="#zesties"><b>Meet the zesties</b></a>
-            <a href="#how"><b>How it helps</b></a>
-            <a href="#safe-space"><b>A safe space</b></a>
-          </details>
-          <a class="btn mm-cta" href="#start">Find your starting point</a>
+<a href="#start"><b>Start here</b></a>
+        <details class="mmg" open>
+          <summary>Parents</summary>
+          <a href="#neurozestea"><b>NeuroZesTea forum</b><small>Get help or learn from other parents</small></a>
+          <a href="#iep"><b>IEP Translator</b></a>
+          <a href="#iep-asks"><b>What to ask for in an IEP</b></a>
+          <a href="#iep-check"><b>Is the IEP being followed?</b></a>
+          <a href="#iep-example"><b>Example IEP</b></a>
+          <a href="#things-to-know"><b>Things nobody told you</b></a>
+          <a href="#serious-stuff"><b>The Serious Stuff</b></a>
+          <a href="find-aba.html"><b>CareMatch™: Find ABA</b></a>
+          <a href="college-to-career.html"><b>College to Career</b> <small>Members only</small></a>
+        </details>
+        <details class="mmg">
+          <summary>Career</summary>
+          <a href="resume-chic.html#request-coaching"><b>Job coaching for your student</b></a>
+          <a href="resume-chic.html"><b>Career tutoring</b></a>
+          <a href="#pathways"><b>Pathways</b></a>
+          <a href="#games"><b>Career games</b></a>
+          <a href="#career-prep"><b>Career Intelligence Academy (CINA)</b></a>
+        </details>
+        <details class="mmg">
+          <summary>Florida families</summary>
+          <a href="florida.html"><b>Florida families</b></a>
+          <a href="#step-up"><b>Step Up For Students</b></a>
+          <a href="#iep-promotion"><b>Third grade promotion</b></a>
+          <a href="#public-vs-private"><b>Public vs. private school</b></a>
+        </details>
+        <details class="mmg">
+          <summary>Quizzes</summary>
+          <a href="#zesty-quiz"><b>Find my zesty</b></a>
+          <a href="#quizzes"><b>All quizzes</b></a>
+        </details>
+        <details class="mmg">
+          <summary>Shop</summary>
+          <a href="#merch"><b>Shop all</b></a>
+          <a href="preorder.html"><b>Pre-order planners &amp; workbooks</b></a>
+          <a href="#merch-shirts"><b>NeuroZesTees</b></a>
+          <a href="#merch-neuronotes"><b>NeuroNotes journals</b></a>
+          <a href="#merch-planners"><b>Neuro Planners</b> <small>Coming soon</small></a>
+          <a href="#merch-gear"><b>School Gear</b> <small>Coming soon</small></a>
+          <a href="#merch-kits"><b>Learning to Life Kits</b> <small>Coming soon</small></a>
+          <a href="#newsletter"><b>Get The Zesty Scoop newsletter</b></a>
+        </details>
+        <details class="mmg">
+          <summary>About NeuroZesty</summary>
+          <a href="#top"><b>Home</b></a>
+          <a href="#about"><b>About</b></a>
+          <a href="#zesties"><b>Meet the zesties</b></a>
+          <a href="#how"><b>How it helps</b></a>
+          <a href="#safe-space"><b>A safe space</b></a>
+        </details>
+        <a class="btn mm-cta" href="#start">Find your starting point</a>
         </div>
       </div>
-      <a href="#how">How it helps</a>
-      <a href="#pathways">Pathways</a>
       <a href="#start">Start here</a>
-      <a href="#about">About</a>
-      <a href="#career-prep">CINA</a>
-      <a href="resume-chic.html">Career tutoring</a>
-      <a class="keep" href="#merch">Shop</a>
-      <a class="keep" href="#quizzes">Quizzes</a>
       <div class="dd keep" id="pt">
-        <button type="button" class="ddbtn" id="ptbtn" aria-expanded="false" aria-controls="ptmenu">Parent tools <span aria-hidden="true">▾</span></button>
+        <button type="button" class="ddbtn" id="ptbtn" aria-expanded="false" aria-controls="ptmenu">Parents <span aria-hidden="true">▾</span></button>
         <div class="ddmenu" id="ptmenu" hidden>
-          <a href="find-aba.html"><b>CareMatch™: Find ABA</b><small>One form, many providers</small></a>
-          <a href="#neurozestea"><b>NeuroZesTea</b><small>Private parent forum</small></a>
-          <a href="#serious-stuff"><b>The Serious Stuff</b><small>School portal and IEP</small></a>
-          <a href="#things-to-know"><b>Things nobody told you</b><small>What to know about school</small></a>
-                    <a href="#iep"><b>IEP Translator</b><small>Plain-language guide</small></a>
+          <a href="#neurozestea"><b>NeuroZesTea</b><small>Get help or learn from other parents</small></a>
+          <a href="#iep"><b>IEP Translator</b><small>Plain-language guide</small></a>
           <a href="#iep-asks"><b>What to ask for in an IEP</b><small>Ideas by situation</small></a>
           <a href="#iep-check"><b>Is the IEP being followed?</b><small>How to check and what to do</small></a>
-          <a href="#iep-promotion"><b>Third grade promotion</b><small>The state test and your options</small></a>
-          <a href="#step-up"><b>Step Up For Students</b><small>Florida scholarship guide</small></a>
-          <a href="#public-vs-private"><b>Public vs. private school</b><small>What happens to an IEP or 504</small></a>
+          <a href="#iep-example"><b>Example IEP</b></a>
+          <a href="#things-to-know"><b>Things nobody told you</b><small>What to know about school</small></a>
+          <a href="#serious-stuff"><b>The Serious Stuff</b><small>School portal and IEP</small></a>
+          <a href="find-aba.html"><b>CareMatch™: Find ABA</b><small>One form, many providers</small></a>
           <a href="college-to-career.html"><b>College to Career</b><small>IEP to college and work · members only</small></a>
         </div>
       </div>
+      <div class="dd keep" id="ct">
+        <button type="button" class="ddbtn" id="ctbtn" aria-expanded="false" aria-controls="ctmenu">Career <span aria-hidden="true">▾</span></button>
+        <div class="ddmenu" id="ctmenu" hidden>
+          <a href="resume-chic.html#request-coaching"><b>Job coaching for your student</b><small>Request coaching</small></a>
+          <a href="resume-chic.html"><b>Career tutoring</b><small>Packages and the five services</small></a>
+          <a href="#pathways"><b>Pathways</b><small>School, life, career, money and more</small></a>
+          <a href="#games"><b>Career games</b></a>
+          <a href="#career-prep"><b>Career Intelligence Academy (CINA)</b></a>
+        </div>
+      </div>
+      <a href="florida.html">Florida</a>
+      <a class="keep" href="#quizzes">Quizzes</a>
+      <a class="keep" href="#merch">Shop</a>
+      <a href="#about">About</a>
       <a class="btn" href="#start">Find your starting point</a>
     </nav>
   </div>
@@ -3599,15 +3604,15 @@ var c=document.querySelector('#panel-neuronotes .nn-cover');if(b&&c){b.appendChi
   m.addEventListener('toggle',function(e){if(e.target.open){[].forEach.call(m.querySelectorAll('details.mmg'),function(d){if(d!==e.target)d.open=false;});}},true);
   window.addEventListener('hashchange',function(){set(false);});
 })();
-(function(){
-  var b=document.getElementById('ptbtn'),m=document.getElementById('ptmenu'); if(!b||!m)return;
-  function set(o){m.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');}
+['pt','ct'].forEach(function(id){
+  var b=document.getElementById(id+'btn'),m=document.getElementById(id+'menu'); if(!b||!m)return;
+  function set(o){if(o){['pt','ct'].forEach(function(k){if(k!==id){var om=document.getElementById(k+'menu'),ob=document.getElementById(k+'btn');if(om&&!om.hidden){om.hidden=true;ob.setAttribute('aria-expanded','false');}}});}m.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');}
   b.addEventListener('click',function(e){e.stopPropagation();set(m.hidden);});
   document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target))set(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus();}});
   m.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
   window.addEventListener('hashchange',function(){set(false);});
-})();
+});
 </script>
 <script>
 (function(){
