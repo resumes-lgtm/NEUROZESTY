@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1B2F6B">
+<title>Skills Snapshot | NeuroZesty Career Prep</title>
+<meta name="description" content="A no-pressure, accessible career interests and strengths snapshot for teens and young adults.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1B2F6B;--orange:#F58426;--pink:#E8458B;--aqua:#1CB2BF;--line:#D9DFEE;--muted:#515D7D;--panel:#F6F7FB;--tint-aqua:#E6F7F9;--tint-pink:#FDEBF3;--tint-gold:#FFF4D6;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif}
+a{color:#183D87;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #08717A;outline-offset:3px}
+.skip{position:absolute;left:12px;top:-80px;z-index:10;background:#fff;padding:10px 14px;border:2px solid var(--ink);border-radius:8px}
+.skip:focus{top:12px}
+header{border-bottom:1px solid var(--line);padding:14px 20px}
+.header-inner{max-width:900px;margin:auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font:800 23px/1 "Bricolage Grotesque",sans-serif;color:var(--ink);text-decoration:none}
+.brand em{font-style:normal;color:var(--orange)}
+.header-note{font-size:14px;color:var(--muted)}
+main{max-width:820px;margin:0 auto;padding:34px 20px 72px}
+.hero{padding:10px 0 24px}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8D1749}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",sans-serif;line-height:1.15}
+h1{font-size:clamp(34px,7vw,54px);margin:8px 0 12px}
+h2{font-size:clamp(25px,5vw,34px);margin:0 0 12px}
+h3{font-size:21px;margin:0 0 8px}
+p{margin:0 0 14px}
+.lede{font-size:19px;color:var(--muted);max-width:46em}
+.note{background:var(--tint-aqua);border-left:5px solid #08717A;border-radius:12px;padding:14px 16px;margin:18px 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.btn{display:inline-flex;justify-content:center;align-items:center;min-height:48px;border:2px solid var(--ink);border-radius:999px;padding:10px 20px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}
+.btn:hover{background:#122550}
+.btn.secondary{background:#fff;color:var(--ink)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.text-btn{border:0;background:transparent;color:#183D87;text-decoration:underline;text-underline-offset:3px;font-weight:700;padding:10px 4px}
+.progress-wrap{margin:0 0 22px}
+.progress-copy{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:700;margin-bottom:8px}
+progress{display:block;width:100%;height:14px;accent-color:#08717A}
+.question{border:0;padding:0;margin:0;min-width:0}
+.question legend{font:700 clamp(22px,4vw,28px)/1.25 "Bricolage Grotesque","DM Sans",sans-serif;margin-bottom:16px;max-width:36em}
+.answers{display:grid;gap:10px}
+.answer{display:flex;gap:13px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:15px;padding:14px 16px;cursor:pointer}
+.answer:hover{border-color:#08717A;background:#F7FCFC}
+.answer:has(input:checked){border-color:var(--ink);box-shadow:0 0 0 2px rgba(27,47,107,.12);background:#F5F7FC}
+.answer input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--ink)}
+.answer strong{display:block;font-size:17px}
+.answer small{display:block;color:var(--muted);font-size:15px;margin-top:2px}
+.status{min-height:28px;margin:12px 0 0;color:var(--muted);font-size:15px}
+.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.result-card{border:1.5px solid var(--line);border-radius:18px;padding:18px;background:#fff}
+.result-card.top{border:2px solid var(--orange);background:#FFFAEF}
+.tag{display:inline-block;background:var(--tint-gold);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800;margin-bottom:8px}
+.result-card p{color:var(--muted);font-size:15.5px}
+.result-card a{font-weight:700}
+fieldset.checks{border:0;padding:0;margin:16px 0;min-width:0}
+fieldset.checks legend{font-weight:800;margin-bottom:8px}
+.check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.check{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.check input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--ink)}
+label.block{display:grid;gap:6px;font-weight:700;margin:16px 0}
+textarea{width:100%;min-height:88px;padding:12px 14px;border:1.5px solid #9AA6C0;border-radius:12px;background:#fff;color:var(--ink);resize:vertical}
+.help{font-size:14px;color:var(--muted);font-weight:400}
+.result-footer{border-top:1px solid var(--line);margin-top:22px;padding-top:18px;color:var(--muted);font-size:14px}
+.hidden{display:none!important}
+footer{border-top:1px solid var(--line);padding:22px 20px;color:var(--muted);font-size:14px}
+footer div{max-width:820px;margin:auto}
+@media(max-width:600px){main{padding:24px 16px 54px}.panel{padding:18px}.result-grid,.check-grid{grid-template-columns:1fr}.answer{padding:13px}.header-inner{gap:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media print{header,.hero,.progress-wrap,.actions,.skip,footer,.screen-only{display:none!important}body{font-size:12pt;color:#000}main{max-width:none;padding:0}.panel,.result-card{break-inside:avoid;border-color:#777}.result-grid{grid-template-columns:repeat(2,1fr)}textarea{min-height:50px;border:0;border-bottom:1px solid #777;border-radius:0;padding:4px}.result-footer a{color:#000}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to quiz</a>
+<header><div class="header-inner"><a class="brand" href="index.html" aria-label="NeuroZesty home">Neuro<em>Zesty</em></a><span class="header-note">Career Prep · CINA Step 1</span></div></header>
+<main id="main">
+<section class="hero" id="intro">
+<div class="eyebrow">Career Prep · Skills Snapshot</div>
+<h1>What kinds of work might fit you?</h1>
+<p class="lede">Notice the activities you enjoy, the strengths you already use, and the supports that help you do your best.</p>
+<div class="note"><strong>This is a discovery tool, not a test.</strong> There are no right or wrong answers. Your interests can change, and every result is just an idea to explore.</div>
+<p>Choose the answer that feels closest. You can use a keyboard, take a break, or ask someone you trust to read the questions with you. It usually takes about 4 minutes.</p>
+<div class="actions"><button class="btn" type="button" id="begin">Start the snapshot</button><a class="text-btn" href="index.html#career-prep">Back to Career Prep</a></div>
+</section>
+
+<section id="quiz" class="hidden" aria-labelledby="quiz-title">
+<div class="progress-wrap">
+<div class="progress-copy"><span id="quiz-title">Your interests</span><span id="progress-text">Question 1 of 12</span></div>
+<progress id="progress" max="12" value="0" aria-label="Quiz progress">0 of 12</progress>
+</div>
+<div class="panel">
+<div id="question-area"></div>
+<p class="status" id="feedback" aria-live="polite"></p>
+<div class="actions">
+<button class="btn secondary" id="back" type="button">Back</button>
+<button class="btn" id="next" type="button" disabled>Next</button>
+<button class="text-btn" id="exit" type="button">Leave quiz</button>
+</div>
+</div>
+</section>
+
+<section id="results" class="hidden" aria-labelledby="results-title">
+<div class="eyebrow">Your snapshot</div>
+<h2 id="results-title" tabindex="-1">Your interests and strengths</h2>
+<p class="lede" id="result-intro"></p>
+<div id="result-categories" class="result-grid"></div>
+<div class="note"><strong>What this means:</strong> This snapshot reflects activities you said you enjoy. It does not measure ability, predict success, or decide what work is right for you. You can build skills in any area, with the supports that work for you.</div>
+
+<div class="panel">
+<h3>Make it yours</h3>
+<p>Use these prompts to turn your interests into a useful skills snapshot. You can leave any box blank.</p>
+<fieldset class="checks">
+<legend>Skills I already use (choose any)</legend>
+<div class="check-grid">
+<label class="check"><input type="checkbox" value="I help people"><span>Helping people</span></label>
+<label class="check"><input type="checkbox" value="I explain ideas"><span>Explaining ideas</span></label>
+<label class="check"><input type="checkbox" value="I organize things"><span>Organizing things</span></label>
+<label class="check"><input type="checkbox" value="I solve problems"><span>Solving problems</span></label>
+<label class="check"><input type="checkbox" value="I make or fix things"><span>Making or fixing things</span></label>
+<label class="check"><input type="checkbox" value="I use technology"><span>Using technology</span></label>
+<label class="check"><input type="checkbox" value="I notice details"><span>Noticing details</span></label>
+<label class="check"><input type="checkbox" value="I keep trying"><span>Keeping at it</span></label>
+</div>
+</fieldset>
+<label class="block">One example of something I’ve done well
+<textarea id="example" rows="3" placeholder="It can be from school, home, a hobby, volunteering, or a job."></textarea>
+</label>
+<fieldset class="checks">
+<legend>Things that can help me do my best (choose any)</legend>
+<div class="check-grid">
+<label class="check"><input type="checkbox" value="clear written steps"><span>Clear written steps</span></label>
+<label class="check"><input type="checkbox" value="seeing a demonstration"><span>Seeing a demonstration</span></label>
+<label class="check"><input type="checkbox" value="extra time to process"><span>Extra time to think or respond</span></label>
+<label class="check"><input type="checkbox" value="a quieter workspace"><span>A quieter workspace</span></label>
+<label class="check"><input type="checkbox" value="movement breaks"><span>Movement breaks</span></label>
+<label class="check"><input type="checkbox" value="reminders or checklists"><span>Reminders or a checklist</span></label>
+<label class="check"><input type="checkbox" value="assistive technology"><span>Assistive technology</span></label>
+<label class="check"><input type="checkbox" value="knowing what to expect"><span>Knowing what to expect</span></label>
+</div>
+</fieldset>
+<label class="block">One thing I want to try next
+<textarea id="next-step" rows="2" placeholder="A project, class, volunteer role, job task, or career to learn about."></textarea>
+</label>
+<p class="help">Your answers stay on this page. NeuroZesty does not receive or save them. Use “Print or save” if you want a copy.</p>
+<div class="actions screen-only"><button class="btn" id="print" type="button">Print or save my snapshot</button><button class="btn secondary" id="restart" type="button">Take it again</button><a class="text-btn" href="index.html#career-prep">Back to Career Prep</a></div>
+<div class="result-footer">Explore current career information with the <a href="https://www.bls.gov/k12/students/careers/career-exploration.htm" target="_blank" rel="noopener noreferrer">BLS career exploration guide</a> and the <a href="https://www.bls.gov/ooh/" target="_blank" rel="noopener noreferrer">Occupational Outlook Handbook</a>. These links open the U.S. Bureau of Labor Statistics website in a new tab.</div>
+</div>
+</section>
+</main>
+<footer><div>NeuroZesty™ · Powered by ORBIT™ School to Success™. This snapshot is for exploration and learning. It is not a diagnostic tool, hiring assessment, or promise of employment.</div></footer>
+
+<script>
+(function(){
+"use strict";
+var questions=[
+{area:"Make & Fix",text:"I like making, fixing, building, or preparing things."},
+{area:"Help & Teach",text:"I like helping someone learn, solve a problem, or feel supported."},
+{area:"Create & Communicate",text:"I like drawing, designing, writing, performing, or coming up with ideas."},
+{area:"Organize & Track",text:"I like sorting information, following steps, or keeping things organized."},
+{area:"Technology & Puzzles",text:"I like using computers, figuring out how something works, or solving puzzles."},
+{area:"Move & Explore",text:"I like being active and doing tasks in different places."},
+{area:"Make & Fix",text:"I enjoy learning how tools, machines, or equipment work."},
+{area:"Help & Teach",text:"I enjoy working with people one-on-one or in a small group."},
+{area:"Create & Communicate",text:"I enjoy sharing ideas or making something people can see, hear, or use."},
+{area:"Organize & Track",text:"I enjoy checking details, tracking progress, or following a routine."},
+{area:"Technology & Puzzles",text:"I enjoy finding patterns, answering questions, or learning new technology."},
+{area:"Move & Explore",text:"I enjoy practical tasks where I can move around or see what I’ve accomplished."}
+];
+var details={
+"Make & Fix":{tag:"Hands-on activities",description:"You may enjoy learning by doing, using tools, preparing materials, or seeing a practical result.",ideas:"Try a small build or repair project, cooking task, lab activity, or equipment demonstration."},
+"Help & Teach":{tag:"People-focused activities",description:"You may enjoy supporting someone, sharing what you know, or working together toward a goal.",ideas:"Try peer support, tutoring, customer help, coaching, or a volunteer activity."},
+"Create & Communicate":{tag:"Creative activities",description:"You may enjoy expressing ideas, designing, writing, presenting, or making something for others.",ideas:"Try a poster, short video, presentation, story, design, or social media project."},
+"Organize & Track":{tag:"Planning activities",description:"You may enjoy making a plan, keeping information in order, checking details, or tracking progress.",ideas:"Try organizing an event, managing a checklist, sorting supplies, or planning a project."},
+"Technology & Puzzles":{tag:"Problem-solving activities",description:"You may enjoy asking questions, noticing patterns, learning technology, or figuring out how things work.",ideas:"Try a coding activity, research task, data puzzle, troubleshooting challenge, or technology demo."},
+"Move & Explore":{tag:"Active activities",description:"You may enjoy movement, changing tasks, working in different spaces, or seeing a result as you go.",ideas:"Try a garden, delivery route, sports event, nature activity, or hands-on community project."}
+};
+var answers=new Array(questions.length);
+var index=0;
+var intro=document.getElementById("intro"),quiz=document.getElementById("quiz"),results=document.getElementById("results");
+var area=document.getElementById("question-area"),feedback=document.getElementById("feedback");
+var next=document.getElementById("next"),back=document.getElementById("back");
+function showQuestion(){
+var q=questions[index],field=document.createElement("fieldset");
+field.className="question";
+var legend=document.createElement("legend");legend.textContent=q.text;field.appendChild(legend);
+var options=[
+{value:2,title:"Yes, I enjoy this",hint:"I like doing this or would like to try it."},
+{value:1,title:"Maybe or sometimes",hint:"I’m not sure yet, or it depends."},
+{value:0,title:"Not for me right now",hint:"I don’t want to choose this today."},
+{value:null,title:"I haven’t tried this yet",hint:"I’d like more information before I decide."}
+];
+var list=document.createElement("div");list.className="answers";
+options.forEach(function(opt,n){
+var label=document.createElement("label");label.className="answer";
+var input=document.createElement("input");input.type="radio";input.name="answer";input.value=opt.value===null?"unknown":String(opt.value);input.checked=answers[index]===input.value;
+var copy=document.createElement("span"),strong=document.createElement("strong"),small=document.createElement("small");
+strong.textContent=opt.title;small.textContent=opt.hint;copy.appendChild(strong);copy.appendChild(small);label.appendChild(input);label.appendChild(copy);list.appendChild(label);
+input.addEventListener("change",function(){answers[index]=input.value;next.disabled=false;feedback.textContent="Answer saved for this question.";});
+});
+field.appendChild(list);area.replaceChildren(field);
+document.getElementById("progress-text").textContent="Question "+(index+1)+" of "+questions.length;
+document.getElementById("progress").value=index;
+back.disabled=index===0;next.textContent=index===questions.length-1?"See my snapshot":"Next";
+next.disabled=!answers[index];
+feedback.textContent="";
+}
+function start(){intro.classList.add("hidden");results.classList.add("hidden");quiz.classList.remove("hidden");index=0;showQuestion();document.getElementById("quiz-title").focus();}
+function makeResults(){
+var sums={};Object.keys(details).forEach(function(k){sums[k]=0;});
+questions.forEach(function(q,i){if(answers[i]==="2")sums[q.area]+=2;else if(answers[i]==="1")sums[q.area]+=1;});
+var max=Math.max.apply(null,Object.keys(sums).map(function(k){return sums[k];}));
+var tops=max>0?Object.keys(sums).filter(function(k){return sums[k]===max;}):[];
+var introText=tops.length?("Your strongest interest signals today are: "+tops.join(" and ")+". You can explore one, several, or none of these."):("You chose answers that don’t point to one clear interest area yet. That’s completely okay. You can explore without choosing a direction today.");
+document.getElementById("result-intro").textContent=introText;
+var box=document.getElementById("result-categories");box.replaceChildren();
+Object.keys(details).forEach(function(name){
+var d=details[name],card=document.createElement("article");card.className="result-card"+(tops.indexOf(name)>-1?" top":"");
+var tag=document.createElement("span");tag.className="tag";tag.textContent=d.tag;
+var title=document.createElement("h3");title.textContent=name;
+var desc=document.createElement("p");desc.textContent=d.description;
+var ideas=document.createElement("p");ideas.textContent=d.ideas;
+card.append(tag,title,desc,ideas);box.appendChild(card);
+});
+quiz.classList.add("hidden");results.classList.remove("hidden");document.getElementById("results-title").focus();
+}
+document.getElementById("begin").addEventListener("click",start);
+next.addEventListener("click",function(){if(index<questions.length-1){index++;showQuestion();document.querySelector(".question legend").focus();}else makeResults();});
+back.addEventListener("click",function(){if(index>0){index--;showQuestion();document.querySelector(".question legend").focus();}else{quiz.classList.add("hidden");intro.classList.remove("hidden");document.getElementById("begin").focus();}});
+document.getElementById("exit").addEventListener("click",function(){quiz.classList.add("hidden");intro.classList.remove("hidden");document.getElementById("begin").focus();});
+document.getElementById("print").addEventListener("click",function(){window.print();});
+document.getElementById("restart").addEventListener("click",function(){answers=new Array(questions.length);start();window.scrollTo(0,0);});
+})();
+</script>
+<script src="site-search.js" defer></script>
+<script src="zesty-helper.js" data-char="ally" defer></script>
+</body>
+</html>
