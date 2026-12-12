@@ -254,18 +254,19 @@
   /* ---------- CINA Step 1: Skills Snapshot ---------- */
   function addSkillsSnapshotLink() {
     var section = document.getElementById('career-prep') || document.getElementById('view-careerprep');
-    if (!section) return;
+    if (!section) return false;
     var heading = null;
     section.querySelectorAll('h1,h2,h3,h4').forEach(function (h) {
       if (!heading && /^skills snapshot$/i.test(clean(h.textContent))) heading = h;
     });
-    if (!heading) return;
+    if (!heading) return false;
     var card = heading.parentElement;
     while (card && card.parentElement && card.parentElement !== section &&
            card.parentElement.querySelectorAll('h1,h2,h3,h4').length === 1) {
       card = card.parentElement;
     }
-    if (!card || card.querySelector('.nz-skills-link')) return;
+    if (!card) return false;
+    if (card.querySelector('.nz-skills-link')) return true;
     card.querySelectorAll('*').forEach(function (n) {
       if (!n.children.length && /free when it opens/i.test(n.textContent)) {
         n.textContent = 'Free · Try it now';
@@ -277,8 +278,15 @@
     a.addEventListener('focus', function () { a.style.outline = '3px solid #08717A'; a.style.outlineOffset = '3px'; });
     a.addEventListener('blur', function () { a.style.outline = ''; });
     card.appendChild(a);
+    return true;
   }
   try { addSkillsSnapshotLink(); } catch (e) {}
+  var snapshotObserver = new MutationObserver(function () {
+    try { if (addSkillsSnapshotLink()) snapshotObserver.disconnect(); } catch (e) {}
+  });
+  snapshotObserver.observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener('hashchange', function () { try { addSkillsSnapshotLink(); } catch (e) {} });
+  setTimeout(function () { try { addSkillsSnapshotLink(); } catch (e) {} }, 700);
 
   btn.addEventListener('focus', function () { load(); }, { once: true });
   btn.addEventListener('mouseenter', function () { load(); }, { once: true });
