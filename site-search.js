@@ -251,6 +251,34 @@
     }
   }
   try { addCareMatchLinks(); } catch (e) {}
+  /* ---------- CINA Step 1: Skills Snapshot ---------- */
+  function addSkillsSnapshotLink() {
+    var section = document.getElementById('career-prep');
+    if (!section) return;
+    var heading = null;
+    section.querySelectorAll('h1,h2,h3,h4').forEach(function (h) {
+      if (!heading && /^skills snapshot$/i.test(clean(h.textContent))) heading = h;
+    });
+    if (!heading) return;
+    var card = heading.parentElement;
+    while (card && card.parentElement && card.parentElement !== section &&
+           card.parentElement.querySelectorAll('h1,h2,h3,h4').length === 1) {
+      card = card.parentElement;
+    }
+    if (!card || card.querySelector('.nz-skills-link')) return;
+    card.querySelectorAll('*').forEach(function (n) {
+      if (!n.children.length && /free when it opens/i.test(n.textContent)) {
+        n.textContent = 'Explore activities you enjoy, strengths you use, and supports that help you succeed.';
+      }
+    });
+    var a = el('a', 'nz-skills-link', 'Take the Skills Snapshot');
+    a.href = 'skills-snapshot.html';
+    a.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:12px;padding:10px 18px;border-radius:999px;background:#1B2F6B;color:#fff;font:700 16px/1.3 var(--font-body,system-ui,sans-serif);text-decoration:none;border:2px solid #1B2F6B';
+    a.addEventListener('focus', function () { a.style.outline = '3px solid #08717A'; a.style.outlineOffset = '3px'; });
+    a.addEventListener('blur', function () { a.style.outline = ''; });
+    card.appendChild(a);
+  }
+  try { addSkillsSnapshotLink(); } catch (e) {}
 
   btn.addEventListener('focus', function () { load(); }, { once: true });
   btn.addEventListener('mouseenter', function () { load(); }, { once: true });
