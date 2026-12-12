@@ -253,7 +253,7 @@
   try { addCareMatchLinks(); } catch (e) {}
   /* ---------- CINA Step 1: Skills Snapshot ---------- */
   function addSkillsSnapshotLink() {
-    var section = document.getElementById('career-prep');
+    var section = document.getElementById('career-prep') || document.getElementById('view-careerprep');
     if (!section) return;
     var heading = null;
     section.querySelectorAll('h1,h2,h3,h4').forEach(function (h) {
@@ -268,7 +268,7 @@
     if (!card || card.querySelector('.nz-skills-link')) return;
     card.querySelectorAll('*').forEach(function (n) {
       if (!n.children.length && /free when it opens/i.test(n.textContent)) {
-        n.textContent = 'Explore activities you enjoy, strengths you use, and supports that help you succeed.';
+        n.textContent = 'Free · Try it now';
       }
     });
     var a = el('a', 'nz-skills-link', 'Take the Skills Snapshot');
