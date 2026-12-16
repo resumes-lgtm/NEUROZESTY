@@ -7,7 +7,7 @@
   window.__nzSearch = true;
 
   var SEED = ['index.html', 'find-adhd.html', 'florida.html', 'find-aba.html', 'college-to-career.html', 'journal.html', 'preorder.html'];
-  var KEY = 'nz-search-v3';
+  var KEY = 'nz-search-v4';
   var idx = null, loading = null, opener = null;
 
   /* ---------- styles ---------- */
@@ -175,7 +175,7 @@
     }
     var toks = q.toLowerCase().split(/\s+/).filter(Boolean), res = search(q);
     if (/\badhd\b/i.test(q) && /\b(test\w*|evaluat\w*|diagnos\w*|provider\w*|where|find|assess\w*)\b/i.test(q)) {
-      res = [{e:{t:'Where can I get ADHD testing for my child?',b:'Find local child ADHD evaluation providers in Polk County, Florida, and school support options.',u:'find-adhd.html',p:'Parent Resource Finder'},s:999}].concat(res.filter(function(r){return r.e.u.split('#')[0] !== 'find-adhd.html';}));
+      res = [{e:{t:'Where can I get ADHD testing for my child?',b:'Search Florida ZIP codes for nearby child ADHD evaluation providers and school support options.',u:'find-adhd.html',p:'Parent Resource Finder'},s:999}].concat(res.filter(function(r){return r.e.u.split('#')[0] !== 'find-adhd.html';}));
     }
     out.textContent = '';
     if (!res.length) { message('Nothing found for "' + q + '". Try a simpler word, like "IEP", "journal" or "ABA".'); return; }
@@ -249,13 +249,13 @@
       var x = el('button', null, '×'); x.type = 'button'; x.setAttribute('aria-label', 'Dismiss');
       x.style.cssText = 'border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--muted,#5E6786);padding:0 6px';
       x.addEventListener('click', function () { bar.remove(); try { sessionStorage.setItem('nz-cm-bar', '1'); } catch (e) {} });
-      bar.appendChild(go); bar.appendChild(x);
+      bar.appendChild(go); var adhdGo=el('a',null,'Find ADHD testing by ZIP'); adhdGo.href='find-adhd.html?v=florida-20261216#zip-search'; adhdGo.style.cssText='font-weight:700;color:var(--ink,#1B2F6B);border-bottom:2px solid var(--aqua,#1CB2BF);text-decoration:none'; bar.appendChild(adhdGo); bar.appendChild(x);
       hdr.parentNode.insertBefore(bar, hdr.nextSibling);
     }
   }
   try { addCareMatchLinks(); } catch (e) {}
   function addAdhdLinks() {
-    function mk() { var a = el('a'); a.href = 'find-adhd.html'; a.appendChild(el('b', null, 'Find ADHD testing')); a.appendChild(el('small', null, 'Polk County child evaluation guide')); return a; }
+    function mk() { var a = el('a'); a.href = 'find-adhd.html'; a.appendChild(el('b', null, 'Find ADHD testing by ZIP')); a.appendChild(el('small', null, 'Florida-wide ZIP code search')); return a; }
     document.querySelectorAll('.dd').forEach(function(dd){var b=dd.querySelector('.ddbtn'),m=dd.querySelector('.ddmenu'); if(b&&m&&/parent/i.test(b.textContent)&&!m.querySelector('a[href="find-adhd.html"]')) m.insertBefore(mk(),m.firstChild);});
     document.querySelectorAll('.mmg').forEach(function(g){var s=g.querySelector('summary');if(s&&/parent/i.test(s.textContent)&&!g.querySelector('a[href="find-adhd.html"]')) g.insertBefore(mk(),s.nextSibling);});
   }
