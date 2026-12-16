@@ -6,8 +6,8 @@
   if (window.__nzSearch) return;
   window.__nzSearch = true;
 
-  var SEED = ['index.html', 'find-aba.html', 'college-to-career.html', 'journal.html', 'preorder.html'];
-  var KEY = 'nz-search-v2';
+  var SEED = ['index.html', 'find-adhd.html', 'florida.html', 'find-aba.html', 'college-to-career.html', 'journal.html', 'preorder.html'];
+  var KEY = 'nz-search-v3';
   var idx = null, loading = null, opener = null;
 
   /* ---------- styles ---------- */
@@ -174,6 +174,9 @@
       return;
     }
     var toks = q.toLowerCase().split(/\s+/).filter(Boolean), res = search(q);
+    if (/\badhd\b/i.test(q) && /\b(test\w*|evaluat\w*|diagnos\w*|provider\w*|where|find|assess\w*)\b/i.test(q)) {
+      res = [{e:{t:'Where can I get ADHD testing for my child?',b:'Find local child ADHD evaluation providers in Polk County, Florida, and school support options.',u:'find-adhd.html',p:'Parent Resource Finder'},s:999}].concat(res.filter(function(r){return r.e.u.split('#')[0] !== 'find-adhd.html';}));
+    }
     out.textContent = '';
     if (!res.length) { message('Nothing found for "' + q + '". Try a simpler word, like "IEP", "journal" or "ABA".'); return; }
     res.forEach(function (r) { out.appendChild(item(r.e.u, r.e.t, r.e.p, snippet(r.e.b, toks), toks)); });
@@ -251,6 +254,12 @@
     }
   }
   try { addCareMatchLinks(); } catch (e) {}
+  function addAdhdLinks() {
+    function mk() { var a = el('a'); a.href = 'find-adhd.html'; a.appendChild(el('b', null, 'Find ADHD testing')); a.appendChild(el('small', null, 'Polk County child evaluation guide')); return a; }
+    document.querySelectorAll('.dd').forEach(function(dd){var b=dd.querySelector('.ddbtn'),m=dd.querySelector('.ddmenu'); if(b&&m&&/parent/i.test(b.textContent)&&!m.querySelector('a[href="find-adhd.html"]')) m.insertBefore(mk(),m.firstChild);});
+    document.querySelectorAll('.mmg').forEach(function(g){var s=g.querySelector('summary');if(s&&/parent/i.test(s.textContent)&&!g.querySelector('a[href="find-adhd.html"]')) g.insertBefore(mk(),s.nextSibling);});
+  }
+  try { addAdhdLinks(); } catch(e) {}
   /* ---------- CINA Step 1: Skills Snapshot ---------- */
   function addSkillsSnapshotLink() {
     var section = document.getElementById('career-prep') || document.getElementById('view-careerprep');
