@@ -18,7 +18,7 @@
 <header><a href="index.html"><img src="images/nz-logo-1.webp" alt="NeuroZesty™ home"></a><a href="links.html">← All links</a></header>
 <main>
 <div class="hero">
-<div><div class="kicker">NeuroZesty™ life skills toolkit</div><h1>Grocery shopping,<br><span>made easier.</span></h1><p class="lede">For little Zesties and the grown-ups shopping with them. Make the trip more predictable, support sensory needs, and build everyday independence — one aisle at a time.</p><div class="actions"><a class="btn" href="#prepare">Start my toolkit</a><button class="btn alt" type="button" id="print">Print / Save PDF</button></div><p class="notice">Use on your phone in the store or print the four worksheets. No personal information is submitted. Entries reset when the page reloads.</p></div>
+<div><div class="kicker">NeuroZesty™ life skills toolkit</div><h1>Grocery shopping,<br><span>made easier.</span></h1><p class="lede">For little Zesties and the grown-ups shopping with them. Make the trip more predictable, support sensory needs, and build everyday independence — one aisle at a time.</p><div class="actions"><a class="btn" href="#prepare">Start my toolkit</a><a class="btn alt" href="NeuroZesty_Free_Grocery_Shopping_Toolkit.pdf" target="_blank" rel="noopener" download>Download free PDF</a></div><p class="notice">Use on your phone in the store or download the five-page printable PDF. No personal information is submitted. Entries reset when the page reloads.</p></div>
 <div class="hero-art"><div class="mini"><div class="kicker">My shopping mission</div><h2>We don't have to do it all.</h2><div class="mini-step"><i>📝</i> Know the plan</div><div class="mini-step"><i>🎧</i> Bring my supports</div><div class="mini-step"><i>🛒</i> Find what we need</div><div class="mini-step"><i>💜</i> Ask for a break</div><div class="mini-note">A shorter trip counts, too.</div></div></div>
 </div>
 <nav class="jump" aria-label="Toolkit sections"><a href="#prepare">Before the store</a><a href="#shop">My shopping list</a><a href="#support">Sensory support</a><a href="#play">Shopping bingo</a></nav>
@@ -59,7 +59,7 @@
 <div class="callout"><strong>Today's win:</strong> We practiced a real-life skill in our own way. That's worth celebrating, no matter how many boxes we checked.</div>
 </section>
 <div class="finish"><div><h2>Keep building real-life skills.</h2><p>Explore more NeuroZesty™ activities for everyday independence, from meal planning to preparing for the future.</p></div><a class="btn" href="life-skills-bundle.html">Explore Life Skills</a></div>
-<div class="actions" style="margin:0 0 17px"><button class="btn alt" type="button" id="print-bottom">Print / Save PDF</button><button class="reset" type="button" id="reset-all">Reset entire toolkit</button></div>
+<div class="actions" style="margin:0 0 17px"><a class="btn alt" href="NeuroZesty_Free_Grocery_Shopping_Toolkit.pdf" target="_blank" rel="noopener" download>Download free PDF</a><button class="reset" type="button" id="reset-all">Reset entire toolkit</button></div>
 </main>
 <footer><div class="foot"><img src="images/nz-logo-1.webp" alt="NeuroZesty™"><div><strong>Different minds. Limitless possibilities.</strong><br> Follow <a href="https://www.instagram.com/officialneurozesty/">@officialneurozesty</a> · <a href="index.html">NeuroZesty.org</a></div></div><p style="margin-top:12px">© 2026 NeuroZesty™. Free for personal and family use. This educational resource is adaptable to individual needs; it is not a clinical assessment or treatment plan.</p></footer>
 <script>
@@ -76,7 +76,7 @@ document.getElementById('clear-list').addEventListener('click',()=>{g.querySelec
 function resetBingo(){b.querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed','false'));bingoProgress()}
 document.getElementById('clear-game').addEventListener('click',resetBingo);
 document.getElementById('reset-all').addEventListener('click',()=>{if(!confirm('Clear all answers, shopping items and checkmarks?'))return;document.querySelectorAll('input,textarea').forEach(x=>{if(x.type==='checkbox')x.checked=false;else x.value=''});resetList();resetBingo()});
-['print','print-bottom'].forEach(id=>document.getElementById(id).addEventListener('click',()=>window.print()));
+
 </script>
 </body>
 </html>
