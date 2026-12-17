@@ -6,8 +6,8 @@
   if (window.__nzSearch) return;
   window.__nzSearch = true;
 
-  var SEED = ['index.html', 'find-adhd.html', 'florida.html', 'find-aba.html', 'college-to-career.html', 'journal.html', 'preorder.html'];
-  var KEY = 'nz-search-v4';
+  var SEED = ['index.html', 'neuroeval-finder.html', 'florida.html', 'find-aba.html', 'college-to-career.html', 'journal.html', 'preorder.html'];
+  var KEY = 'nz-search-v5';
   var idx = null, loading = null, opener = null;
 
   /* ---------- styles ---------- */
@@ -174,8 +174,8 @@
       return;
     }
     var toks = q.toLowerCase().split(/\s+/).filter(Boolean), res = search(q);
-    if (/\badhd\b/i.test(q) && /\b(test\w*|evaluat\w*|diagnos\w*|provider\w*|where|find|assess\w*)\b/i.test(q)) {
-      res = [{e:{t:'Where can I get ADHD testing for my child?',b:'Search Florida ZIP codes for nearby child ADHD evaluation providers and school support options.',u:'find-adhd.html',p:'Parent Resource Finder'},s:999}].concat(res.filter(function(r){return r.e.u.split('#')[0] !== 'find-adhd.html';}));
+    if ((/\b(neuroeval|provider finder)\b/i.test(q) || (/\b(adhd|autism|asd|audhd|dyslexia|dysgraphia|dyscalculia|sensory|auditory|speech|ocd|anxiety|bipolar|developmental|neuropsych\w*|psycholog\w*|psychiatr\w*|tourette|learning)\b/i.test(q) && /\b(test\w*|evaluat\w*|diagnos\w*|provider\w*|where|find|assess\w*)\b/i.test(q)))) {
+      res = [{e:{t:'NeuroEval Finder: Find an evaluation',b:'Search Florida ZIP codes for autism, ADHD, learning, sensory, mental health and other evaluation providers.',u:'neuroeval-finder.html',p:'Parent Resource Finder'},s:999}].concat(res.filter(function(r){return r.e.u.split('#')[0] !== 'neuroeval-finder.html';}));
     }
     out.textContent = '';
     if (!res.length) { message('Nothing found for "' + q + '". Try a simpler word, like "IEP", "journal" or "ABA".'); return; }
@@ -249,15 +249,15 @@
       var x = el('button', null, '×'); x.type = 'button'; x.setAttribute('aria-label', 'Dismiss');
       x.style.cssText = 'border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--muted,#5E6786);padding:0 6px';
       x.addEventListener('click', function () { bar.remove(); try { sessionStorage.setItem('nz-cm-bar', '1'); } catch (e) {} });
-      bar.appendChild(go); var adhdGo=el('a',null,'Find ADHD testing by ZIP'); adhdGo.href='find-adhd.html?v=florida-20261216#zip-search'; adhdGo.style.cssText='font-weight:700;color:var(--ink,#1B2F6B);border-bottom:2px solid var(--aqua,#1CB2BF);text-decoration:none'; bar.appendChild(adhdGo); bar.appendChild(x);
+      bar.appendChild(go); var adhdGo=el('a',null,'NeuroEval Finder'); adhdGo.href='neuroeval-finder.html?v=neuroeval-20261216#zip-search'; adhdGo.style.cssText='font-weight:700;color:var(--ink,#1B2F6B);border-bottom:2px solid var(--aqua,#1CB2BF);text-decoration:none'; bar.appendChild(adhdGo); bar.appendChild(x);
       hdr.parentNode.insertBefore(bar, hdr.nextSibling);
     }
   }
   try { addCareMatchLinks(); } catch (e) {}
   function addAdhdLinks() {
-    function mk() { var a = el('a'); a.href = 'find-adhd.html'; a.appendChild(el('b', null, 'Find ADHD testing by ZIP')); a.appendChild(el('small', null, 'Florida-wide ZIP code search')); return a; }
-    document.querySelectorAll('.dd').forEach(function(dd){var b=dd.querySelector('.ddbtn'),m=dd.querySelector('.ddmenu'); if(b&&m&&/parent/i.test(b.textContent)&&!m.querySelector('a[href="find-adhd.html"]')) m.insertBefore(mk(),m.firstChild);});
-    document.querySelectorAll('.mmg').forEach(function(g){var s=g.querySelector('summary');if(s&&/parent/i.test(s.textContent)&&!g.querySelector('a[href="find-adhd.html"]')) g.insertBefore(mk(),s.nextSibling);});
+    function mk() { var a = el('a'); a.href = 'neuroeval-finder.html'; a.appendChild(el('b', null, 'NeuroEval Finder')); a.appendChild(el('small', null, 'Florida-wide ZIP code search')); return a; }
+    document.querySelectorAll('.dd').forEach(function(dd){var b=dd.querySelector('.ddbtn'),m=dd.querySelector('.ddmenu'); if(b&&m&&/parent/i.test(b.textContent)&&!m.querySelector('a[href="neuroeval-finder.html"]')) m.insertBefore(mk(),m.firstChild);});
+    document.querySelectorAll('.mmg').forEach(function(g){var s=g.querySelector('summary');if(s&&/parent/i.test(s.textContent)&&!g.querySelector('a[href="neuroeval-finder.html"]')) g.insertBefore(mk(),s.nextSibling);});
   }
   try { addAdhdLinks(); } catch(e) {}
   /* ---------- CINA Step 1: Skills Snapshot ---------- */

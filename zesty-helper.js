@@ -5,7 +5,7 @@ var CHARS={tizzy:'Tizzy',neurotypie:'Neurotypie',ally:'Ally',lexie:'Lexie'};if(!
 var onHome=/(^|\/)(index\.html)?$/.test(location.pathname);
 function h(p){return onHome&&p.charAt(0)==='#'?p:'index.html'+p}
 var items=[
-['Find ADHD testing for my child','find-adhd.html','t'],
+['NeuroEval Finder · Find evaluations','neuroeval-finder.html','t'],
 ['Neurodiversity quiz: find your zesty',h('#zesty-quiz'),'p'],
 ['Support from other neurodivergent parents',h('#neurozestea'),'k'],
 ['IEP help for parents, in plain English',h('#iep'),'c'],
